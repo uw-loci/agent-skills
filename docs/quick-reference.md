@@ -40,7 +40,7 @@ Each command's menu description says what it needs. Run a command alone if you a
 | `/blast-radius` | Check what else a change could break |
 | `/interrogate` | Review a diff and keep findings backed by run evidence |
 | `/audit-comments` | Find stale comments and risky lint or type suppressions |
-| `/maintain-verification-skill` | Run an existing repo-specific end-to-end check |
+| `/maintain-verification-skill` | Update a repo's verify-* skill when the code changes |
 
 ### Write and edit
 
@@ -49,14 +49,14 @@ Each command's menu description says what it needs. Run a command alone if you a
 | `/technical-writing` | Write or edit docs, RFCs, PR descriptions, or commit messages |
 | `/unslop` | Remove filler and vague wording from prose |
 
-### Improve the kit
+### Create and update skills and guides
 
 | Command | Use when |
 |---|---|
 | `/create-verification-skill` | Create and prove a repo-specific end-to-end check |
 | `/create-context-guide` | Add a repo map or language guide for your team |
 | `/correct` | Add a lasting check for a repeat agent mistake |
-| `/reflect` | Suggest focused skill changes based on lessons from a session |
+| `/reflect` | Review this chat session for lessons and suggest skill edits |
 
 ## Settings (`develop-config.md`)
 
