@@ -2,7 +2,7 @@
 
 Context guide for the **TME-Quant / CurveAlign** tumor microenvironment and collagen fiber quantification stack under the `uw-loci` GitHub organization.
 
-*Load alongside:* `../languages/python.md` (for `tme-quant` and `napari-curvealign`) and `../languages/java.md` + `fiji-imagej.md` (for `fiji-curvealign`).
+*Load alongside:* `../languages/python.md` (for `tme-quant` and `napari-curvealign`) and `../languages/java.md` + `fiji-ecosystem.md` (for `fiji-curvealign`).
 
 ## Scope and triggers
 

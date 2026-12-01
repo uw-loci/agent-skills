@@ -31,7 +31,7 @@ Everything else (playbook selection, principle loading, `develop-config.md` over
 - `skills/develop/playbooks/` holds the 7 task playbooks (investigation, bug fix, feature, refactoring, prototype, multi-phase plan, and opening a PR).
 - `skills/develop/references/principles/` holds the 14 engineering principles (read on demand by `/develop`, kept out of `/` menus).
 - `skills/develop/worker.md` and `skills/develop/references/config-and-subagents.md` define subagent kickoff rules, tool mappings, and config lookup across assistants (no separate `agents/` folder is shipped).
-- `skills/context/references/` holds UW-LOCI ecosystem maps (`fiji-imagej`, `tme-quant`, `qupath`) and language guides (`java`, `python`).
+- `skills/context/references/` holds UW-LOCI ecosystem maps (`fiji-ecosystem`, `tme-quant`, `qupath`) and language guides (`java`, `python`).
 - `~/.agents/develop-config.md` stores your local settings; an optional `<repo>/.agents/develop-config.md` overrides individual keys per repository.
 
 ### Escape hatches

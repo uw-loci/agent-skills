@@ -2,7 +2,7 @@
 
 Context for the `github.com/scijava` repositories: the shared plumbing (IoC and plugin discovery, Maven BOM, release scripts, UI and scripting) that ImageJ and Fiji build on.
 
-*Load alongside:* [fiji-imagej index](../fiji-imagej.md) (update-site split, Ops trap, cross-tier rules), `../../languages/java.md` (primary stack), and `../../languages/python.md` for `scyjava`.
+*Load alongside:* [fiji-ecosystem index](../fiji-ecosystem.md) (update-site split, Ops trap, cross-tier rules), `../../languages/java.md` (primary stack), and `../../languages/python.md` for `scyjava`.
 
 ## Maven BOM and parent
 

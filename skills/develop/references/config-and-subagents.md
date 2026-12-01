@@ -19,7 +19,7 @@ Skills stay unmodified in git. Local preferences live in `develop-config.md`, lo
 | `high_effort_model` | `inherit` | Model for `/arena` candidates and optional judge, and `/interrogate` adversaries. Accepts a comma-separated list on assistants that allow concrete model names (assigned round-robin across parallel subagents; single-subagent callers use the first entry, while an optional `/arena` judge picks an alternate entry or legacy `arena_judge_model` when available). |
 | `medium_effort_model` | `inherit` | Model for `/develop` implementation delegates and `/audit-comments` (`comment-auditor`). |
 | `low_effort_model` | `inherit` | Model for `/how` codebase walkthroughs and `/maintain-verification-skill` source readers. |
-| `default_contexts` | `auto` | `auto` (match active repo and language via `../context/SKILL.md`), `none` (manual `/context <slug>` only), or comma-separated slugs such as `fiji-imagej, java` (always load those exact guides automatically). |
+| `default_contexts` | `auto` | `auto` (match active repo and language via `../context/SKILL.md`), `none` (manual `/context <slug>` only), or comma-separated slugs such as `fiji-ecosystem, java` (always load those exact guides automatically). |
 | `arena_cross_judge` | `false` | Optional boolean (`true` or `false`). When `true`, `/arena` spawns an extra read-only judge subagent using `high_effort_model`. |
 
 **Project-local safety rule:** Keep `<target-repo>/.agents/develop-config.md` untracked or in `.gitignore` whenever it contains machine-local paths (`repo_path`) or personal preferences. Only commit a project-local `.agents/develop-config.md` if it contains team-shared overrides (for example, `default_contexts: tme-quant, python`).

@@ -2,7 +2,7 @@
 
 Context for the `github.com/imagej` and `github.com/scifio` repositories: ImageJ 1.x, the ImageJ2 application layer, and the SCIFIO image I/O library.
 
-*Load alongside:* [fiji-imagej index](../fiji-imagej.md) (Ops trap, Java split, cross-tier rules), `../../languages/java.md`, and `../../languages/python.md` for `pyimagej`.
+*Load alongside:* [fiji-ecosystem index](../fiji-ecosystem.md) (Ops trap, Java split, cross-tier rules), `../../languages/java.md`, and `../../languages/python.md` for `pyimagej`.
 
 ## Dependency direction
 

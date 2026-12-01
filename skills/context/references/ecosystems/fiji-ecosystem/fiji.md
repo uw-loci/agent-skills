@@ -2,7 +2,7 @@
 
 Context for the `github.com/fiji` repositories. Fiji is the desktop application assembled from the SciJava and ImageJ tiers.
 
-*Load alongside:* [fiji-imagej index](../fiji-imagej.md) (update-site split and the Java 8 and Java 21 channels), `../../languages/java.md`. The `imagej` and `scijava` tiers load with this one.
+*Load alongside:* [fiji-ecosystem index](../fiji-ecosystem.md) (update-site split and the Java 8 and Java 21 channels), `../../languages/java.md`. The `imagej` and `scijava` tiers load with this one.
 
 ## Where to look for X
 

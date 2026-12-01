@@ -15,7 +15,7 @@ All checks below are **read-only** against the repository and target codebase. D
 - **14 principles under `skills/develop/references/principles/`:**
   `accessible-by-design.md`, `boundary-discipline.md`, `fix-root-causes.md`, `foundational-thinking.md`, `guard-the-context-window.md`, `laziness-protocol.md`, `minimize-reader-load.md`, `model-the-domain.md`, `prove-it-works.md`, `redesign-from-first-principles.md`, `reproducible-immutable-artifacts.md`, `separate-before-serializing-shared-state.md`, `sequence-verifiable-units.md`, `test-behavior-not-implementation.md`
 - **8 context guides under `skills/context/references/`:**
-  `ecosystems/fiji-imagej.md`, `ecosystems/fiji-imagej/scijava.md`, `ecosystems/fiji-imagej/imagej.md`, `ecosystems/fiji-imagej/fiji.md`, `ecosystems/qupath.md`, `ecosystems/tme-quant.md`, `languages/java.md`, `languages/python.md`
+  `ecosystems/fiji-ecosystem.md`, `ecosystems/fiji-ecosystem/scijava.md`, `ecosystems/fiji-ecosystem/imagej.md`, `ecosystems/fiji-ecosystem/fiji.md`, `ecosystems/qupath.md`, `ecosystems/tme-quant.md`, `languages/java.md`, `languages/python.md`
 - **Supporting files:**
   `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, `skills/create-verification-skill/references/feature-map-example/` (3 files: `README.md`, `create-note.md`, `search.md`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `plugin.json`, `docs/installing.md`, `docs/editing-skills.md`, `docs/maintaining-handout.md`, `docs/harness.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `docs/validation.md`, `scripts/build-handouts.py`, `scripts/handout-template.html`, `.github/workflows/ci.yml`
 
@@ -243,7 +243,7 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
 4. **Cross-skill wiring check:**
    - Verify sibling references resolve from the installed skills directory (all 15 chains):
      - `develop` to `context`, `references/config-and-subagents.md`, `architect`, `arena`, `audit-comments`, `interrogate`, `blast-radius`, `unslop`, `technical-writing`, `create-verification-skill`, `correct`, `tdd`, `how`, `why`
-     - `context` to all 8 reference guides (`ecosystems/fiji-imagej.md`, `ecosystems/fiji-imagej/scijava.md`, `ecosystems/fiji-imagej/imagej.md`, `ecosystems/fiji-imagej/fiji.md`, `ecosystems/tme-quant.md`, `ecosystems/qupath.md`, `languages/java.md`, `languages/python.md`), `create-context-guide`, and `develop/references/config-and-subagents.md`
+     - `context` to all 8 reference guides (`ecosystems/fiji-ecosystem.md`, `ecosystems/fiji-ecosystem/scijava.md`, `ecosystems/fiji-ecosystem/imagej.md`, `ecosystems/fiji-ecosystem/fiji.md`, `ecosystems/tme-quant.md`, `ecosystems/qupath.md`, `languages/java.md`, `languages/python.md`), `create-context-guide`, and `develop/references/config-and-subagents.md`
      - `create-context-guide` to `context`, `unslop`, and `develop/references/config-and-subagents.md`
      - `architect` to `arena` and `develop/references/config-and-subagents.md`
      - `arena` to `develop/references/config-and-subagents.md` and `develop/references/principles/`
@@ -274,17 +274,17 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
 6. **Context auto-load routing matrix (read-only):** Run each row in a new chat with the repo as the workspace. Language guides match by file presence: `java` when a `pom.xml` exists anywhere in the repo, `python` when a `pyproject.toml` does.
    - *Explicit check:* Run `/context` with no arguments. The report must list exactly the guides in the Expected column.
    - *Implicit check:* Ask an ordinary question, such as "what build system does this repo use?", then check the tool calls for reads under `skills/context/references/ecosystems/`. A miss here is weaker evidence than a miss on the explicit check, because it depends on the assistant choosing to invoke the skill.
-   - *Config variants (run in `uw-loci/pstack`):* With `default_contexts: none`, `/context` must load nothing, and `/context imagej` must still load that tier. With `default_contexts: fiji-imagej, java`, exactly those guides must load. Restore `default_contexts: auto` afterwards.
+   - *Config variants (run in `uw-loci/pstack`):* With `default_contexts: none`, `/context` must load nothing, and `/context imagej` must still load that tier. With `default_contexts: fiji-ecosystem, java`, exactly those guides must load, and the legacy alias `fiji-imagej, java` must load the same two. Restore `default_contexts: auto` afterwards.
    - *Pass criterion:* Every row matches its Expected column. The `uw-loci/pstack` control can match on topic triggers in docs, so a hit there is recorded rather than failed.
 
    | Repo (local checkout) | Expected guides | What it tests |
    |---|---|---|
-   | `scijava/scijava-common` | `fiji-imagej`, `scijava`, `java` | scijava trigger; a nested `src/it/` pom still yields only `java`; no imagej or fiji tier |
-   | `imagej/imagej-common` | `fiji-imagej`, `imagej`, `scijava`, `java` | whether the imagej tier auto-loads its scijava companion |
-   | `fiji/fiji` | `fiji-imagej`, `fiji`, `imagej`, `scijava`, `java` | full chain |
-   | `scifio/scifio` | `fiji-imagej`, `imagej`, `scijava`, `java` | scifio maps to the imagej tier |
-   | `imglib/imglib2` | `fiji-imagej`, `java` | leaf with no tier |
-   | `apposed/jaunch` | `fiji-imagej` | leaf with no `pom.xml` or `pyproject.toml` |
+   | `scijava/scijava-common` | `fiji-ecosystem`, `scijava`, `java` | scijava trigger; a nested `src/it/` pom still yields only `java`; no imagej or fiji tier |
+   | `imagej/imagej-common` | `fiji-ecosystem`, `imagej`, `scijava`, `java` | whether the imagej tier auto-loads its scijava companion |
+   | `fiji/fiji` | `fiji-ecosystem`, `fiji`, `imagej`, `scijava`, `java` | full chain |
+   | `scifio/scifio` | `fiji-ecosystem`, `imagej`, `scijava`, `java` | scifio maps to the imagej tier |
+   | `imglib/imglib2` | `fiji-ecosystem`, `java` | leaf with no tier |
+   | `apposed/jaunch` | `fiji-ecosystem` | leaf with no `pom.xml` or `pyproject.toml` |
    | `uw-loci/tme-quant` | `tme-quant`, `python` | language by `pyproject.toml`, no `java` |
    | `uw-loci/pstack` | none | negative control |
 

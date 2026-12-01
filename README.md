@@ -51,7 +51,7 @@ Five commands cover most daily work:
 | `/how` | Trace how a subsystem works or where new code belongs |
 | `/tdd` | Write a failing test first, confirm it fails, then implement the fix |
 | `/interrogate` | Adversarial review of your diff or design where only run-proven findings survive |
-| `/context` | Auto-loads matching UW-LOCI repo maps (`fiji-imagej`, `tme-quant`, `qupath`) and `java` or `python` guides; run `/context configure` to change defaults |
+| `/context` | Auto-loads matching UW-LOCI repo maps (`fiji-ecosystem`, `tme-quant`, `qupath`) and `java` or `python` guides; run `/context configure` to change defaults |
 
 See **[docs/quick-reference.md](docs/quick-reference.md)** for all 20 commands, defaults, and configuration settings.
 

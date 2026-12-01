@@ -4,7 +4,7 @@ Context guide for the multi-org **Fiji / ImageJ / SciJava / ImgLib2 / SCIFIO / A
 
 *Load alongside:* `../languages/java.md` (primary stack) and `../languages/python.md` (for `pyimagej`, `scyjava`, `appose-python`, or `scikit-ops`).
 
-This index loads for every Fiji-ecosystem repo. Per-org depth lives in the tier files under `fiji-imagej/`.
+This index loads for every Fiji-ecosystem repo. Per-org depth lives in the tier files under `fiji-ecosystem/`.
 
 ## Scope and triggers
 
@@ -32,7 +32,7 @@ Fiji Application (fiji/fiji)  +  Update Sites (Fiji stable [Java 8] vs. Fiji-lat
 See [ImageJ List of Update Sites](https://imagej.net/list-of-update-sites/):
 
 - **Stable (Java 8 End-of-Life release):** Built from the `ImageJ` + `Java-8` + `Fiji` update sites. Code targeting this channel must stay **Java 8 compatible**.
-- **Active development (`Fiji-latest`):** Tracks **Java 21+**. BOM rules live in the [scijava tier](fiji-imagej/scijava.md).
+- **Active development (`Fiji-latest`):** Tracks **Java 21+**. BOM rules live in the [scijava tier](fiji-ecosystem/scijava.md).
 
 ### 2. The three Ops frameworks (common agent trap)
 
@@ -56,9 +56,9 @@ See [ImageJ List of Update Sites](https://imagej.net/list-of-update-sites/):
 
 | Tier | Scope | File |
 |---|---|---|
-| `scijava` | `scijava/*`: shared plumbing, Maven BOM, UI and scripting | [scijava.md](fiji-imagej/scijava.md) |
-| `imagej` | `imagej/*` and `scifio/*`: ImageJ 1.x, ImageJ2, SCIFIO | [imagej.md](fiji-imagej/imagej.md) |
-| `fiji` | `fiji/*`: the Fiji distribution | [fiji.md](fiji-imagej/fiji.md) |
+| `scijava` | `scijava/*`: shared plumbing, Maven BOM, UI and scripting | [scijava.md](fiji-ecosystem/scijava.md) |
+| `imagej` | `imagej/*` and `scifio/*`: ImageJ 1.x, ImageJ2, SCIFIO | [imagej.md](fiji-ecosystem/imagej.md) |
+| `fiji` | `fiji/*`: the Fiji distribution | [fiji.md](fiji-ecosystem/fiji.md) |
 
 The context catalog loads tiers from repo triggers and companion lists. Task hint, not a loader rule: if a change depends on a repo in another tier (check `pom.xml`), read that tier too.
 

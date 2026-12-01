@@ -5,18 +5,26 @@ description: "Load or configure UW-LOCI multi-repo ecosystem guides (Fiji/ImageJ
 
 # Development context guides
 
-Load **only** the guide or guides matching the active repository, organization, or language (unless the user explicitly pinned specific slugs in `default_contexts`) so unrelated repo maps stay out of the context window.
+Load **every** guide matching the active repository, organization, or language, plus its companions, and nothing else (unless the user explicitly pinned specific slugs in `default_contexts`), so unrelated repo maps stay out of the context window. Rows are not alternatives: never drop a matching row because a narrower row also matches.
 
 Resolve `default_contexts` from `develop-config.md` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md) (default `auto`):
 
-- `auto`: match the active repository and language using the tables below.
+- `auto`: build the guide set with `Resolving the guide set` below.
 - Comma-separated slugs (for example, `tme-quant, python`): override auto-detection and load those exact guides automatically.
 - `none`: load guides only when the user requests `/context <slug>`.
 
+The former slug `fiji-imagej` is an alias for `fiji-ecosystem`. Accept it in `default_contexts` and `/context <slug>`.
+
+## Resolving the guide set
+
+1. **Match rows.** List every row in both tables below whose triggers match the workspace: the organization and repository from `git remote -v`, topic triggers, and tracked files for language rows.
+2. **Add companions.** Add each matched row's guides from its **Companion guides** column, including conditional companions whose condition holds.
+3. **Report, then read.** State the resolved slug list before reading, then read every guide in it.
+
 ## Handling explicit `/context` invocations
 
-- **`/context` (no arguments):** Report the active `default_contexts` setting and which guides match the current workspace.
-  - If `default_contexts` is `auto` and guides match, load those matching guides now.
+- **`/context` (no arguments):** Report the active `default_contexts` setting and the resolved guide set for the current workspace.
+  - If `default_contexts` is `auto` and guides match, load the resolved set now.
   - If `default_contexts` specifies comma-separated slugs, load those configured guides now.
   - Otherwise (no match under `auto`, or `default_contexts: none`), list the available slugs from the tables below and mention `/context <slug>` (to load one for this session) and `/context configure` (to change saved defaults).
 - **`/context <slug>`:** Read the matching reference file from the tables below immediately (even if `default_contexts` is `none`). Also load any companion guide listed in its **Companion guides** column when the active workspace uses that language or stack. If `<slug>` is unknown, list the valid slugs from the tables below.
@@ -26,14 +34,14 @@ Resolve `default_contexts` from `develop-config.md` per [`../develop/references/
 
 | Slug | Guide | Triggers (orgs, repos, topics) | Companion guides |
 |---|---|---|---|
-| `fiji-imagej` | [`references/ecosystems/fiji-imagej.md`](references/ecosystems/fiji-imagej.md) | `scijava/*`, `imglib/*`, `scifio/*`, `imagej/*`, `fiji/*`, `apposed/*`, `pom-scijava`, Fiji update sites, ImageJ2, ImgLib2, SCIFIO, PyImageJ, ScyJava, Appose, Jaunch, jgo, SciJava Ops, `scikit-ops` | `java` (plus `python` for PyImageJ, ScyJava, Appose, or `scikit-ops`) |
-| `scijava` | [`references/ecosystems/fiji-imagej/scijava.md`](references/ecosystems/fiji-imagej/scijava.md) | `scijava/*`, `pom-scijava`, SciJava Ops, SciJava Common, Script Editor | `java` (plus `python` for ScyJava) |
-| `imagej` | [`references/ecosystems/fiji-imagej/imagej.md`](references/ecosystems/fiji-imagej/imagej.md) | `imagej/*`, `scifio/*`, ImageJ2, SCIFIO, ImageJ Ops, PyImageJ | `scijava`, `java` (plus `python` for PyImageJ) |
-| `fiji` | [`references/ecosystems/fiji-imagej/fiji.md`](references/ecosystems/fiji-imagej/fiji.md) | `fiji/*`, Fiji distribution | `imagej`, `scijava`, `java` |
-| `tme-quant` | [`references/ecosystems/tme-quant.md`](references/ecosystems/tme-quant.md) | `uw-loci/tme-quant`, `uw-loci/fiji-curvealign`, `uw-loci/napari-curvealign`, `uw-loci/curvelets`, CurveAlign, CT-FIRE, `pycurvelets`, `curvelops` | `python` (plus `java` and `fiji-imagej` for `fiji-curvealign`) |
+| `fiji-ecosystem` | [`references/ecosystems/fiji-ecosystem.md`](references/ecosystems/fiji-ecosystem.md) | `scijava/*`, `imglib/*`, `scifio/*`, `imagej/*`, `fiji/*`, `apposed/*`, `pom-scijava`, Fiji update sites, ImageJ2, ImgLib2, SCIFIO, PyImageJ, ScyJava, Appose, Jaunch, jgo, SciJava Ops, `scikit-ops` | `java` (plus `python` for PyImageJ, ScyJava, Appose, or `scikit-ops`) |
+| `scijava` | [`references/ecosystems/fiji-ecosystem/scijava.md`](references/ecosystems/fiji-ecosystem/scijava.md) | `scijava/*`, `pom-scijava`, SciJava Ops, SciJava Common, Script Editor | `fiji-ecosystem`, `java` (plus `python` for ScyJava) |
+| `imagej` | [`references/ecosystems/fiji-ecosystem/imagej.md`](references/ecosystems/fiji-ecosystem/imagej.md) | `imagej/*`, `scifio/*`, ImageJ2, SCIFIO, ImageJ Ops, PyImageJ | `fiji-ecosystem`, `scijava`, `java` (plus `python` for PyImageJ) |
+| `fiji` | [`references/ecosystems/fiji-ecosystem/fiji.md`](references/ecosystems/fiji-ecosystem/fiji.md) | `fiji/*`, Fiji distribution | `fiji-ecosystem`, `imagej`, `scijava`, `java` |
+| `tme-quant` | [`references/ecosystems/tme-quant.md`](references/ecosystems/tme-quant.md) | `uw-loci/tme-quant`, `uw-loci/fiji-curvealign`, `uw-loci/napari-curvealign`, `uw-loci/curvelets`, CurveAlign, CT-FIRE, `pycurvelets`, `curvelops` | `python` (plus `java` and `fiji-ecosystem` for `fiji-curvealign`) |
 | `qupath` | [`references/ecosystems/qupath.md`](references/ecosystems/qupath.md) *(starter draft)* | `uw-loci/qupath-*`, `qupath/qupath`, QP-CAT, QuIET, QuPath extensions | `python` (when Appose Python workers are involved) |
 
-Tier rows under `fiji-imagej` list their full companion chain, so each tier loads without resolving another tier first.
+`fiji-ecosystem` is the index for the Fiji stack, and `scijava`, `imagej`, and `fiji` are its tiers. Each tier row lists its full companion chain, starting with the `fiji-ecosystem` index, so each tier loads without resolving another tier first.
 
 ## Language guides
 
