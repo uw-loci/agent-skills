@@ -49,7 +49,7 @@
     margin: 0;
     font-size: 16pt;
     font-weight: 700;
-    letter-spacing: -0.2px;
+    letter-spacing: 0;
     color: #0F172A;
   }
   .banner .meta {
@@ -61,92 +61,61 @@
   }
 
   .lead {
-    margin: 0 0 11px 0;
-    font-size: 9.4pt;
-    line-height: 1.42;
+    margin: 0 0 8px 0;
+    font-size: 10pt;
+    line-height: 1.35;
     color: #1E293B;
   }
   .svg-frame {
     width: 100%;
-    margin-bottom: 14px;
+    margin: 0;
   }
   .svg-frame svg {
     display: block;
     width: 100%;
     height: auto;
   }
-  .two-col {
+  .start-panel {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 12px;
-  }
-  .col-card {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 16px;
+    align-items: start;
     background: #F8FAFC;
     border: 1px solid #CBD5E1;
-    border-top: 3px solid #1D4ED8;
-    border-radius: 7px;
-    padding: 10px 12px;
+    border-left: 4px solid #D65A45;
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-bottom: 11px;
   }
-  .col-card.veteran {
-    border-top-color: #334155;
-  }
-  .col-card h2 {
-    margin: 0 0 7px 0;
+  .start-copy h2, .start-commands h2 {
+    margin: 0 0 5px 0;
     font-size: 10pt;
     font-weight: 700;
     color: #0F172A;
   }
-  .steps {
-    margin: 0;
-    padding-left: 16px;
-    font-size: 8.9pt;
-    line-height: 1.42;
-    color: #1E293B;
-  }
-  .steps li {
-    margin-bottom: 6px;
-  }
-  .steps li:last-child {
-    margin-bottom: 0;
-  }
-  pre.example {
-    margin: 5px 0 2px 0;
-    padding: 6px 8px;
-    background: #0F172A;
-    color: #F8FAFC;
-    border-radius: 5px;
-    font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
-    font-size: 7.7pt;
+  .start-copy p {
+    margin: 0 0 5px 0;
+    font-size: 8.8pt;
     line-height: 1.38;
-    white-space: pre-wrap;
-  }
-  .vet-p {
-    margin: 0 0 7px 0;
-    font-size: 8.7pt;
-    line-height: 1.4;
     color: #1E293B;
   }
-  .vet-list {
-    margin: 0 0 7px 0;
-    padding-left: 14px;
-    font-size: 8.4pt;
-    line-height: 1.4;
-    color: #1E293B;
-  }
-  .vet-list li {
-    margin-bottom: 3px;
-  }
-  .vet-list li:last-child {
+  .start-copy p:last-child {
     margin-bottom: 0;
   }
-  .subhead {
-    font-size: 8.4pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: #334155;
-    margin: 7px 0 3px 0;
+  .start-commands table {
+    margin-bottom: 0;
+  }
+  .start-commands table.everyday th {
+    background: #263C4D;
+  }
+  .start-commands table.everyday td {
+    padding: 4px 6px;
+  }
+  .start-commands .ev-cmd {
+    width: 25%;
+  }
+  .start-commands .ev-use {
+    width: 75%;
   }
 
   .rule-bar {
@@ -165,7 +134,7 @@
     font-size: 9.2pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.45px;
+    letter-spacing: 0;
     color: #1E3A8A;
   }
   table.everyday {
@@ -183,7 +152,7 @@
     font-size: 8pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0;
   }
   table.everyday th:first-child { border-top-left-radius: 5px; }
   table.everyday th:last-child { border-top-right-radius: 5px; }
@@ -196,7 +165,7 @@
     background: #F8FAFC;
   }
   .ev-cmd {
-    width: 17%;
+    width: 25%;
     white-space: nowrap;
     font-weight: 700;
   }
@@ -208,37 +177,36 @@
     font-size: 9pt;
   }
   .ev-use {
-    width: 47%;
-  }
-  .ev-in {
-    width: 36%;
+    width: 75%;
     color: #334155;
   }
 
   .groups-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px 14px;
-    margin-bottom: 11px;
+    gap: 8px 16px;
+    margin-bottom: 8px;
   }
   .group-box {
     margin-bottom: 6px;
   }
   .group-box:last-child {
     margin-bottom: 0;
+    grid-column: 1 / -1;
   }
   .group-head {
-    font-size: 8.5pt;
+    font-size: 8.7pt;
     font-weight: 700;
     color: #0F766E;
     border-bottom: 1.2px solid #99F6E4;
     padding-bottom: 2px;
     margin-bottom: 4px;
+    letter-spacing: 0;
   }
   .cmd-item {
-    font-size: 8.35pt;
-    line-height: 1.36;
-    margin-bottom: 4px;
+    font-size: 8.6pt;
+    line-height: 1.38;
+    margin-bottom: 5px;
     color: #1E293B;
   }
   .cmd-item:last-child {
@@ -250,39 +218,6 @@
     color: #0F172A;
     font-size: 8.3pt;
   }
-  .tag {
-    display: inline-block;
-    font-size: 7.2pt;
-    font-weight: 700;
-    padding: 0.5px 4px;
-    border-radius: 3px;
-    margin-left: 3px;
-    vertical-align: middle;
-    background: #E2E8F0;
-    color: #334155;
-  }
-  .tag-auto {
-    background: #CCFBF1;
-    color: #115E59;
-  }
-  .tag-pauses {
-    background: #DBEAFE;
-    color: #1E40AF;
-  }
-
-  .settings-bar {
-    background: #F8FAFC;
-    border: 1px solid #CBD5E1;
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 8.2pt;
-    line-height: 1.42;
-    color: #334155;
-    margin-bottom: 8px;
-  }
-  .settings-bar strong {
-    color: #0F172A;
-  }
   .footer {
     display: flex;
     justify-content: space-between;
@@ -290,6 +225,11 @@
     padding-top: 5px;
     font-size: 8pt;
     color: #475569;
+  }
+  @media print {
+    .start-panel, .group-box, table.everyday tr {
+      break-inside: avoid;
+    }
   }
 </style>
 </head>
@@ -302,103 +242,53 @@
   </div>
 
   <p class="lead">
-    <strong>What is this?</strong> A folder of plain Markdown checklists ("skills") that add <code>/</code> commands to your AI coding assistant. No runtime binary or background service. Your assistant reads the Markdown when you run a command (only <code>/context</code> runs automatically).
+    Start with <code>/develop</code> for a task. <code>/context</code> adds matching repo and language guides to the chat automatically.
   </p>
 
   <div class="svg-frame">
     {{SVG}}
   </div>
-
-  <div class="two-col">
-    <div class="col-card">
-      <h2>New here? First 5 minutes</h2>
-      <ol class="steps">
-        <li><strong>Install.</strong> Clone this repo, open it in your AI assistant, and say <em>"Read AGENTS.md and install these skills."</em> Start a new chat.</li>
-        <li><strong>Run your first task.</strong> Start with <code>/develop</code>, giving your goal and a check that proves it worked (or run <code>/develop</code> alone and it will ask):
-          <pre class="example">/develop Fix the crash on empty CSV rows.
-Done check: pytest passes with a new test.</pre>
-        </li>
-        <li><strong>Update or tune later.</strong> Run <code>git pull</code> for updates. Edit <code>~/.agents/develop-config.md</code> or run <code>/context configure</code> to adjust cost, models, or repo guides.</li>
-      </ol>
-    </div>
-
-    <div class="col-card veteran">
-      <h2>Under the hood (for veterans)</h2>
-      <p class="vet-p">
-        <strong>Host-enforced versus prompt text.</strong> Your IDE parses only two things: skill registration (<code>skills.json</code> or symlinks) and <code>SKILL.md</code> YAML frontmatter (<code>name</code>, <code>description</code>, <code>disable-model-invocation</code>). Everything else is plain Markdown read by the model.
-      </p>
-      <div class="subhead">Where to poke around</div>
-      <ul class="vet-list">
-        <li><code>skills/&lt;name&gt;/SKILL.md</code>: all {{TOTAL_SKILLS}} slash commands</li>
-        <li><code>skills/develop/playbooks/</code> &amp; <code>references/principles/</code>: internal recipes and rules</li>
-        <li><code>skills/develop/worker.md</code> &amp; <code>config-and-subagents.md</code>: subagents and tool map</li>
-        <li><code>skills/context/references/</code>: UW-LOCI repo maps and language guides</li>
-      </ul>
-      <div class="subhead">Escape hatches</div>
-      <p class="vet-p" style="margin-bottom:0;">
-        Set <code>delegation_policy: single-agent</code> to stop subagent spend, <code>default_contexts: none</code> to disable auto-loading, or skip <code>/develop</code> and invoke any <code>SKILL.md</code> directly.
-      </p>
-    </div>
-  </div>
-
-  <div class="footer">
-    <div>github.com/uw-loci/agent-skills &middot; FAQ &amp; setup in <code>README.md</code> / <code>AGENTS.md</code></div>
-    <div>Flip over for all {{TOTAL_SKILLS}} commands &rarr;</div>
-  </div>
 </section>
 
 <section class="page page-2">
   <div class="banner">
-    <h1>Command quick reference</h1>
+    <h1>Start here, then pick a command</h1>
     <div class="meta"><strong>Page 2 of 2</strong> &middot; {{MANUAL_COUNT}} manual <code>/</code> + {{AUTO_SUMMARY}}</div>
   </div>
 
   <div class="rule-bar">
-    <strong>How to use any command:</strong> Type <code>/&lt;command&gt;</code> followed by your target.
-    <strong>Unsure what to pass?</strong> Read its <code>/</code> menu tooltip, or run the command alone so it asks for details (or defaults to your current branch diff) before editing files.
+    Each command's menu description says what it needs. Run a command alone if you are unsure.
   </div>
 
-  <h2 class="sec-title">Everyday 5 (start here)</h2>
-  <table class="everyday">
-    <thead>
-      <tr>
-        <th>Command</th>
-        <th>Use when</th>
-        <th>Input and tags</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{EVERYDAY_ROWS}}
-    </tbody>
-  </table>
+  <div class="start-panel">
+    <div class="start-copy">
+      <h2>Install once. Start here.</h2>
+      <p>Tell your assistant, "Read AGENTS.md and install these skills." Start a new chat when it finishes.</p>
+      <p>For most work, begin with <code>/develop</code>.</p>
+    </div>
+    <div class="start-commands">
+      <h2>First commands</h2>
+      <table class="everyday">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Use when</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{EVERYDAY_ROWS}}
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-  <h2 class="sec-title">All other {{OTHER_COUNT}} commands (use when needed)</h2>
+  <h2 class="sec-title">More commands, in the order you may need them</h2>
   <div class="groups-grid">
-    <div>
-      {{LEFT_GROUPS}}
-    </div>
-    <div>
-      {{RIGHT_GROUPS}}
-    </div>
-  </div>
-
-  <div class="settings-bar">
-    <div><strong>Settings</strong> (<code>~/.agents/develop-config.md</code>, optional repo overlay <code>.agents/develop-config.md</code>)<br>
-      <code>delegation_policy</code> (<code>adaptive</code> | <code>single-agent</code> | <code>always-delegate</code>) &middot;
-      <code>parallel_subagents</code> (<code>2</code>) &middot;
-      <code>high/medium/low_effort_model</code> (<code>inherit</code>) &middot;
-      <code>default_contexts</code> (<code>auto</code> | <code>none</code> | slugs)
-    </div>
-    <div style="margin-top:4px;"><strong>Tags</strong> &nbsp;
-      <span class="tag">diff</span> defaults to branch diff &middot;
-      <span class="tag tag-pauses">pauses</span> waits for approval &middot;
-      <span class="tag">subagents</span> spawns helper agents &middot;
-      <span class="tag tag-auto">auto</span> runs on matching repos
-    </div>
+    {{COMMAND_GROUPS}}
   </div>
 
   <div class="footer">
-    <div>Keep <code>skills/</code> clean in git; change behavior in <code>develop-config.md</code> or via <code>/context configure</code></div>
+    <div>Read a command's menu for details. Use <code>/context configure</code> to change automatic guides.</div>
     <div>github.com/uw-loci/agent-skills</div>
   </div>
 </section>

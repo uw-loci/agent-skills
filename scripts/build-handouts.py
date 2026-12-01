@@ -44,7 +44,6 @@ LINK_CHECK_DOCS = [
     REPO_ROOT / "skills" / "develop" / "SKILL.md",
     REPO_ROOT / "skills" / "develop" / "references" / "config-and-subagents.md",
 ]
-LEFT_GROUP_TITLES = {"Understand", "Frame and design"}
 EXPECTED_PDF_PAGES = 2
 STALE_PATTERN = re.compile(
     r"poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|"
@@ -129,19 +128,6 @@ def format_inline(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
 
 
-def format_tags(raw: str) -> str:
-    tags = [strip_code(part) for part in raw.split(",") if part.strip()]
-    out: list[str] = []
-    for tag in tags:
-        cls = "tag"
-        if tag == "auto":
-            cls += " tag-auto"
-        elif tag == "pauses":
-            cls += " tag-pauses"
-        out.append(f'<span class="{cls}">{html.escape(tag)}</span>')
-    return "".join(out)
-
-
 def validate_svg(path: Path) -> str:
     svg_text = read_text(path)
     root = ET.fromstring(svg_text)
@@ -203,9 +189,9 @@ def load_and_validate(check_pdf: bool) -> dict:
     version = json.loads(read_text(PLUGIN_JSON)).get("version", "")
 
     tables = parse_tables_by_heading(quick_ref_text)
-    everyday_key = next((k for k in tables if k.startswith("Everyday")), None)
+    everyday_key = next((k for k in tables if k.startswith("Start here")), None)
     if not everyday_key:
-        raise ValueError("Missing '## Everyday ...' table in docs/quick-reference.md")
+        raise ValueError("Missing '## Start here' table in docs/quick-reference.md")
     everyday_rows = tables[everyday_key]
     group_tables = {
         k: v for k, v in tables.items() if k != everyday_key and not k.startswith("Settings")
@@ -266,50 +252,38 @@ def render_html(data: dict) -> str:
     )
 
     ev_html = []
-    for cmd_raw, use_raw, input_raw in data["everyday_rows"]:
-        tag_m = re.search(r"\(([^)]*(?:`(?:diff|pauses|subagents|auto)`)[^)]*)\)\s*$", input_raw)
-        if tag_m:
-            lead = input_raw[: tag_m.start()].strip()
-            input_cell = f"{format_inline(lead)} {format_tags(tag_m.group(1))}".strip()
-        else:
-            input_cell = format_inline(input_raw)
+    for cmd_raw, use_raw in data["everyday_rows"]:
         ev_html.append(
             "<tr>"
             f'<td class="ev-cmd"><code>{html.escape(strip_code(cmd_raw))}</code></td>'
             f'<td class="ev-use">{format_inline(use_raw)}</td>'
-            f'<td class="ev-in">{input_cell}</td>'
             "</tr>"
         )
 
-    left_html: list[str] = []
-    right_html: list[str] = []
+    groups_html: list[str] = []
     for group_name, rows in data["group_tables"].items():
         items = []
-        for cmd_raw, use_raw, tags_raw in rows:
+        for cmd_raw, use_raw in rows:
             cmd = html.escape(strip_code(cmd_raw))
-            tags = format_tags(tags_raw)
             items.append(
                 f'<div class="cmd-item"><span class="cmd-name">{cmd}</span> '
-                f"{format_inline(use_raw)}{tags}</div>"
+                f"{format_inline(use_raw)}</div>"
             )
         block = (
             f'<div class="group-box">'
             f'<div class="group-head">{html.escape(group_name)}</div>'
             f'{"".join(items)}</div>'
         )
-        (left_html if group_name in LEFT_GROUP_TITLES else right_html).append(block)
+        groups_html.append(block)
 
     replacements = {
         "{{FINGERPRINT}}": data["fingerprint"],
         "{{VERSION}}": html.escape(data["version"]),
         "{{SVG}}": data["svg"],
-        "{{TOTAL_SKILLS}}": str(len(skills)),
         "{{MANUAL_COUNT}}": str(manual_count),
         "{{AUTO_SUMMARY}}": auto_summary,
         "{{EVERYDAY_ROWS}}": "".join(ev_html),
-        "{{OTHER_COUNT}}": str(len(skills) - len(data["everyday_rows"])),
-        "{{LEFT_GROUPS}}": "".join(left_html),
-        "{{RIGHT_GROUPS}}": "".join(right_html),
+        "{{COMMAND_GROUPS}}": "".join(groups_html),
     }
     out = data["template"]
     for token, value in replacements.items():

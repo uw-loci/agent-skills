@@ -1,64 +1,62 @@
 # Quick reference
 
-All 20 `/` commands exposed after installing `uw-loci/agent-skills`. For how the pieces fit together, see [How uw-loci/agent-skills works](overview.md). For the double-sided printable version, open [agent-skills-handout.pdf](handouts/agent-skills-handout.pdf).
+All 20 `/` commands exposed after installing `uw-loci/agent-skills`. For an overview, see [How uw-loci/agent-skills works](overview.md). For the printable version, open [agent-skills-handout.pdf](handouts/agent-skills-handout.pdf).
 
-**How to use any command:** Type `/<command>` followed by your target. Unsure what to pass? Check its `/` menu tooltip, or run the command alone so the assistant asks for details (or defaults to your current branch diff) before editing files.
+Install the skills by opening this repository in your coding assistant and saying, "Read AGENTS.md and install these skills." Start a new chat when the setup is done. Most tasks start with `/develop`.
 
-**Tags:** `diff` defaults to current branch diff · `pauses` waits for your approval before editing · `subagents` spawns helper agents · `auto` runs automatically on matching repos.
+Each command's menu description says what it needs. Run a command alone if you are unsure.
 
-## Everyday 5 (start here)
+## Start here
 
-Most daily work uses these five commands. Ignore the other 15 until you need them.
+| Command | Use when |
+|---|---|
+| `/develop` | Plan or carry out a bug fix, feature, refactor, investigation, prototype, or PR |
+| `/context` | Load matching repo maps and language guides automatically, or change them with `/context configure` |
 
-| Command | Use when | Input and tags |
-|---|---|---|
-| `/develop` | Bugs, features, refactors, plans, prototypes, or PRs | Goal + done check + constraints (or run alone) |
-| `/how` | Trace how a subsystem works or where code belongs | Subsystem, file, or question (`subagents`) |
-| `/tdd` | Write a failing test first, confirm it fails, then fix it | Bug or expected behavior |
-| `/interrogate` | Adversarial review where only run-proven bugs survive | Target or branch diff (`diff`, `subagents`) |
-| `/context` | Load or configure UW-LOCI repo maps and Java or Python guides | Alone, `<slug>`, or `configure` (`auto`) |
+## Other commands
 
-## All other 15 commands
+### Understand the code
 
-### Understand
+| Command | Use when |
+|---|---|
+| `/how` | Trace how a subsystem works or where code belongs |
+| `/why` | Find why the code took its current shape |
+| `/teach` | Get a step-by-step explanation of a concept or code path |
 
-| Command | Use when | Tags |
-|---|---|---|
-| `/why` | Trace design rationale from git commits and PR discussions | |
-| `/teach` | Plain-language, step-by-step walkthrough with diagrams | |
+### Shape the task
 
-### Frame and design
+| Command | Use when |
+|---|---|
+| `/in-your-own-words` | Check that the agent understood your goal before it edits |
+| `/sharpen` | Make a rough request clear and testable |
+| `/architect` | Compare designs for shared code boundaries |
 
-| Command | Use when | Tags |
-|---|---|---|
-| `/in-your-own-words` | Have the agent restate your goal before editing anything | `pauses` |
-| `/sharpen` | Rewrite a rough prompt for rigor without running it | `pauses` |
-| `/architect` | Compare two structural designs across types or boundaries | `pauses` |
-| `/blast-radius` | Find hidden downstream breakage and prove the core safety fact | `diff` |
-| `/arena` | Run parallel independent attempts on a hard task and merge the best parts | `subagents` |
+### Build and check
 
-### Verify and maintain
+| Command | Use when |
+|---|---|
+| `/tdd` | Write a failing test, then fix the behavior |
+| `/arena` | Compare independent solutions to a hard task |
+| `/blast-radius` | Check what else a change could break |
+| `/interrogate` | Review a diff and keep findings backed by run evidence |
+| `/audit-comments` | Find stale comments and risky lint or type suppressions |
+| `/maintain-verification-skill` | Run an existing repo-specific end-to-end check |
 
-| Command | Use when | Tags |
-|---|---|---|
-| `/create-verification-skill` | Generate a repo-local `verify-<app>` end-to-end test skill and prove it once | |
-| `/maintain-verification-skill` | Audit and run an existing repo `verify-<app>` skill against live code | `subagents` |
+### Write and edit
 
-### Clean and write
+| Command | Use when |
+|---|---|
+| `/technical-writing` | Write or edit docs, RFCs, PR descriptions, or commit messages |
+| `/unslop` | Remove filler and vague wording from prose |
 
-| Command | Use when | Tags |
-|---|---|---|
-| `/audit-comments` | Audit comments and lint or type suppressions for clutter or hidden bugs | `diff`, `pauses`, `subagents` |
-| `/unslop` | Strip AI filler, buzzwords, and vague wording from prose | |
-| `/technical-writing` | Write or edit docs, READMEs, RFCs, PR descriptions, or commit messages | |
+### Improve the kit
 
-### Context and team learning
-
-| Command | Use when | Tags |
-|---|---|---|
-| `/create-context-guide` | Add or update a team repo map or language convention guide | `pauses` |
-| `/correct` | Turn repeat agent mistakes into permanent code, type, lint, or test checks | `pauses` |
-| `/reflect` | Propose targeted edits to existing skills from lessons in this session | `pauses` |
+| Command | Use when |
+|---|---|
+| `/create-verification-skill` | Create and prove a repo-specific end-to-end check |
+| `/create-context-guide` | Add a repo map or language guide for your team |
+| `/correct` | Add a lasting check for a repeat agent mistake |
+| `/reflect` | Suggest focused skill changes based on lessons from a session |
 
 ## Settings (`develop-config.md`)
 
