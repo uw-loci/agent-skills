@@ -31,7 +31,7 @@ Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Q
 4. Let the assistant write `~/.agents/develop-config.md`, link all 20 skills without modifying `skills/`, and run [docs/validation.md](docs/validation.md).
 5. Open a **new chat session** (or reload your IDE window) so your assistant loads the linked skills.
 
-> **Updating, tuning, or uninstalling:** Run `git pull` inside your clone, then re-run [docs/validation.md](docs/validation.md). Edit `~/.agents/develop-config.md` (or run `/context configure`) at any time to adjust models, subagent spend, or repo guides. See the **Uninstalling** section in [AGENTS.md](AGENTS.md) for clean removal.
+> **Updating, tuning, or uninstalling:** Run `git pull` inside your clone, then re-run [docs/validation.md](docs/validation.md). Edit `~/.agents/develop-config.md` (or run `/context configure`) at any time to adjust models, delegation, or repo guides. See [docs/installing.md](docs/installing.md) for removal steps.
 
 ## Start with these commands
 
@@ -60,7 +60,10 @@ See **[docs/quick-reference.md](docs/quick-reference.md)** for all 20 commands, 
 - **[docs/overview.md](docs/overview.md):** First-5-minutes walkthrough, disk layout, host-enforced versus prompt behavior, and escape hatches.
 - **[docs/quick-reference.md](docs/quick-reference.md):** Complete reference for all 20 `/` commands and `develop-config.md` settings.
 - **[docs/handouts/agent-skills-handout.pdf](docs/handouts/agent-skills-handout.pdf):** Double-sided printable 2-page handout (regenerated from source docs and [architecture-overview.svg](docs/assets/architecture-overview.svg) via [scripts/build-handouts.py](scripts/build-handouts.py)).
-- **[AGENTS.md](AGENTS.md):** Agent-facing installation, uninstallation, and repository maintenance instructions.
+- **[AGENTS.md](AGENTS.md):** Agent-facing router to the task guides.
+- **[docs/installing.md](docs/installing.md):** Installation, configuration, updates, and removal.
+- **[docs/editing-skills.md](docs/editing-skills.md):** Skill source and command catalog changes.
+- **[docs/maintaining-handout.md](docs/maintaining-handout.md):** PDF inputs, build, and freshness check.
 - **[docs/harness.md](docs/harness.md):** Skill discovery paths, Windows notes, and optional custom agent wrappers across coding assistants.
 - **[skills/develop/references/config-and-subagents.md](skills/develop/references/config-and-subagents.md):** Single runtime reference for config merging, effort tiers, supported model values, tool mappings, and fallbacks.
 - **[docs/validation.md](docs/validation.md):** Three-suite read-only validation checklist for repo integrity, links, config, and live subagents.

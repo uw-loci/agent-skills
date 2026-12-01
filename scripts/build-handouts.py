@@ -37,6 +37,9 @@ LINK_CHECK_DOCS = [
     REPO_ROOT / "README.md",
     REPO_ROOT / "AGENTS.md",
     REPO_ROOT / "CLAUDE.md",
+    REPO_ROOT / "docs" / "installing.md",
+    REPO_ROOT / "docs" / "editing-skills.md",
+    REPO_ROOT / "docs" / "maintaining-handout.md",
     REPO_ROOT / "docs" / "overview.md",
     REPO_ROOT / "docs" / "quick-reference.md",
     REPO_ROOT / "docs" / "harness.md",
@@ -81,6 +84,9 @@ def load_skill_catalog() -> list[dict]:
 def find_stale_references() -> list[str]:
     targets = list(SKILLS_DIR.rglob("*.md")) + [
         REPO_ROOT / "AGENTS.md",
+        REPO_ROOT / "docs" / "installing.md",
+        REPO_ROOT / "docs" / "editing-skills.md",
+        REPO_ROOT / "docs" / "maintaining-handout.md",
         REPO_ROOT / "docs" / "harness.md",
         REPO_ROOT / "docs" / "overview.md",
         REPO_ROOT / "docs" / "quick-reference.md",

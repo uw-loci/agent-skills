@@ -1,6 +1,6 @@
 # Installation and integration validation suite
 
-Run this validation checklist immediately after installing skills via [AGENTS.md](../AGENTS.md), and any time after updating the repository (`git pull`) or editing `develop-config.md`.
+Run this checklist after installing skills with [installing.md](installing.md), after updating the repository (`git pull`), or after editing `develop-config.md`.
 
 All checks below are **read-only** against the repository and target codebase. Do not edit skills or application code while running validation; report concrete evidence and remediation steps for any failure.
 
@@ -17,7 +17,7 @@ All checks below are **read-only** against the repository and target codebase. D
 - **5 context guides under `skills/context/references/`:**
   `ecosystems/fiji-imagej.md`, `ecosystems/qupath.md`, `ecosystems/tme-quant.md`, `languages/java.md`, `languages/python.md`
 - **Supporting files:**
-  `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, `skills/create-verification-skill/references/feature-map-example/` (3 files: `README.md`, `create-note.md`, `search.md`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `plugin.json`, `docs/harness.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `docs/validation.md`, `scripts/build-handouts.py`, `scripts/handout-template.html`, `.github/workflows/ci.yml`
+  `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, `skills/create-verification-skill/references/feature-map-example/` (3 files: `README.md`, `create-note.md`, `search.md`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `plugin.json`, `docs/installing.md`, `docs/editing-skills.md`, `docs/maintaining-handout.md`, `docs/harness.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `docs/validation.md`, `scripts/build-handouts.py`, `scripts/handout-template.html`, `.github/workflows/ci.yml`
 
 ---
 
@@ -61,6 +61,9 @@ $requiredFiles = @(
     'AGENTS.md',
     'CLAUDE.md',
     '.github\workflows\ci.yml',
+    'docs\installing.md',
+    'docs\editing-skills.md',
+    'docs\maintaining-handout.md',
     'docs\harness.md',
     'docs\overview.md',
     'docs\quick-reference.md',
@@ -87,7 +90,7 @@ if ($playbooks.Count -ne 7) { Write-Error "Expected 7 non-empty playbooks, got $
 if ($principles.Count -ne 14) { Write-Error "Expected 14 non-empty principles, got $($principles.Count)"; $errors++ }
 if ($contexts.Count -ne 5) { Write-Error "Expected 5 non-empty context guides, got $($contexts.Count)"; $errors++ }
 
-$scanFiles = @(Get-ChildItem -Recurse -File -LiteralPath "$repo\skills","$repo\docs\harness.md","$repo\docs\overview.md","$repo\docs\quick-reference.md","$repo\AGENTS.md" -ErrorVariable gciErr | Select-Object -ExpandProperty FullName)
+$scanFiles = @(Get-ChildItem -Recurse -File -LiteralPath "$repo\skills","$repo\docs\installing.md","$repo\docs\editing-skills.md","$repo\docs\maintaining-handout.md","$repo\docs\harness.md","$repo\docs\overview.md","$repo\docs\quick-reference.md","$repo\AGENTS.md" -ErrorVariable gciErr | Select-Object -ExpandProperty FullName)
 if ($gciErr) { Write-Error "Failed to enumerate scan targets: $gciErr"; $errors++ }
 $stale = if ($scanFiles.Count -gt 0) { @(Select-String -Path $scanFiles -Pattern 'poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|/deslop|no-comments|control-ui|control-cli|principle-|\.cursor/plugins|claude-opus-5-5|claude-fable-5-2') } else { @() }
 if ($stale.Count -gt 0) { $stale | ForEach-Object { Write-Error "Stale ref: $_" }; $errors++ }
@@ -135,6 +138,9 @@ for rel in \
     AGENTS.md \
     CLAUDE.md \
     .github/workflows/ci.yml \
+    docs/installing.md \
+    docs/editing-skills.md \
+    docs/maintaining-handout.md \
     docs/harness.md \
     docs/overview.md \
     docs/quick-reference.md \
@@ -162,7 +168,7 @@ CT_COUNT="$(find "$REPO/skills/context/references" -type f -name '*.md' -size +0
 [ "$CT_COUNT" = "5" ] || { echo "FAIL: contexts $CT_COUNT/5" >&2; ERRORS=$((ERRORS + 1)); }
 
 STALE_OUT="$(grep -rnE 'poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|/deslop|no-comments|control-ui|control-cli|principle-|\.cursor/plugins|claude-opus-5-5|claude-fable-5-2' \
-    "$REPO/skills" "$REPO/AGENTS.md" "$REPO/docs/harness.md" "$REPO/docs/overview.md" "$REPO/docs/quick-reference.md" 2>&1)"
+    "$REPO/skills" "$REPO/AGENTS.md" "$REPO/docs/installing.md" "$REPO/docs/editing-skills.md" "$REPO/docs/maintaining-handout.md" "$REPO/docs/harness.md" "$REPO/docs/overview.md" "$REPO/docs/quick-reference.md" 2>&1)"
 GREP_RC=$?
 if [ "$GREP_RC" -eq 1 ]; then
     STALE_STATUS="0"
