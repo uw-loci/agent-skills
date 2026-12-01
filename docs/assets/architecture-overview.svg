@@ -1,93 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" width="900" height="780" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">How the agent-skills commands work</title>
-  <desc id="diagram-desc">The /develop command chooses a task playbook, uses relevant principles, and can call focused commands. Other commands can be run directly. The automatic /context command adds matching repository maps and language guides to the assistant chat.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Get started with /context and /develop</title>
+  <desc id="diagram-desc">Install the skills, then use automatic /context to find repository and language guidance. When you start work, /develop routes the task to a matching playbook and relevant shared principles, then checks results against your goal and constraints.</desc>
   <defs>
     <style>
       .sans { font-family: "Liberation Sans", "Helvetica Neue", Arial, "Segoe UI", sans-serif; }
       .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace; }
       .kicker { font-size: 12px; font-weight: 700; }
-      .title { font-size: 19px; font-weight: 700; }
+      .title { font-size: 18px; font-weight: 700; }
       .body { font-size: 15px; }
-      .small { font-size: 13px; }
+      .small { font-size: 14px; }
     </style>
-    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#405565"/>
-    </marker>
     <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#18796B"/>
     </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#405565"/>
+    </marker>
   </defs>
 
-  <text x="22" y="25" class="sans kicker" fill="#526472">ONE FULL TASK, OR ONE FOCUSED COMMAND</text>
+  <text x="22" y="25" class="sans kicker" fill="#526472">START HERE</text>
 
-  <g id="develop-route">
-    <rect x="22" y="60" width="195" height="170" rx="10" fill="#18384A"/>
-    <text x="42" y="101" class="sans title mono" fill="#FFFFFF">/develop</text>
-    <text x="42" y="132" class="sans body" fill="#FFFFFF">Start with a task.</text>
-    <text x="42" y="160" class="sans small" fill="#D8E4E9">Chooses a workflow and</text>
-    <text x="42" y="180" class="sans small" fill="#D8E4E9">guides the work to a check.</text>
-
-    <rect x="280" y="62" width="235" height="74" rx="8" fill="#EAF2F6" stroke="#87A6B5" stroke-width="1.4"/>
-    <text x="299" y="91" class="sans title" fill="#18384A">Task playbook</text>
-    <text x="299" y="116" class="sans small" fill="#405565">One recipe matched to the task</text>
-
-    <rect x="280" y="154" width="235" height="74" rx="8" fill="#FFF2E8" stroke="#E2A37F" stroke-width="1.4"/>
-    <text x="299" y="183" class="sans title" fill="#783B2C">Principles</text>
-    <text x="299" y="208" class="sans small" fill="#66483F">Relevant rules, as needed</text>
-
-    <rect x="590" y="86" width="286" height="118" rx="8" fill="#E9F5F1" stroke="#6DAD9C" stroke-width="1.4"/>
-    <text x="612" y="123" class="sans title" fill="#155A50">Do the work</text>
-    <text x="612" y="152" class="sans body" fill="#23473F">Check it with a real test</text>
-    <text x="612" y="174" class="sans body" fill="#23473F">or by running the app.</text>
-
-    <line x1="217" y1="144" x2="265" y2="100" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
-    <line x1="217" y1="156" x2="265" y2="191" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
-    <line x1="515" y1="99" x2="575" y2="123" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
-    <line x1="515" y1="191" x2="575" y2="165" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+  <g id="install">
+    <rect x="22" y="42" width="856" height="92" rx="8" fill="#FFF2E8" stroke="#E2A37F" stroke-width="1.4"/>
+    <text x="44" y="76" class="sans title" fill="#783B2C">Install the skills</text>
+    <text x="44" y="103" class="sans body" fill="#66483F">Ask your assistant: "Read AGENTS.md and install these skills."</text>
+    <text x="44" y="124" class="sans small" fill="#66483F">Start a new chat when it finishes.</text>
   </g>
 
-  <line x1="22" y1="267" x2="878" y2="267" stroke="#D7E0E5" stroke-width="1.2"/>
-  <text x="22" y="301" class="sans kicker" fill="#A74535">FOCUSED COMMANDS</text>
-  <text x="205" y="301" class="sans small" fill="#405565">Run one directly, or let <tspan class="mono">/develop</tspan> call a related command when useful.</text>
-
-  <g id="command-groups">
-    <rect x="22" y="326" width="414" height="70" rx="8" fill="#F6F8F9" stroke="#C8D4DA" stroke-width="1.2"/>
-    <text x="42" y="355" class="sans title" fill="#18384A">Understand</text>
-    <text x="42" y="378" class="sans small" fill="#526472">Trace code, decisions, or concepts</text>
-
-    <rect x="464" y="326" width="414" height="70" rx="8" fill="#F6F8F9" stroke="#C8D4DA" stroke-width="1.2"/>
-    <text x="484" y="355" class="sans title" fill="#18384A">Shape the work</text>
-    <text x="484" y="378" class="sans small" fill="#526472">Clarify a goal or compare designs</text>
-
-    <rect x="22" y="412" width="414" height="70" rx="8" fill="#F6F8F9" stroke="#C8D4DA" stroke-width="1.2"/>
-    <text x="42" y="441" class="sans title" fill="#18384A">Build and check</text>
-    <text x="42" y="464" class="sans small" fill="#526472">Test changes and review their risks</text>
-
-    <rect x="464" y="412" width="414" height="70" rx="8" fill="#F6F8F9" stroke="#C8D4DA" stroke-width="1.2"/>
-    <text x="484" y="441" class="sans title" fill="#18384A">Write and improve</text>
-    <text x="484" y="464" class="sans small" fill="#526472">Edit prose or improve team tools</text>
-  </g>
-
-  <line x1="22" y1="515" x2="878" y2="515" stroke="#D7E0E5" stroke-width="1.2"/>
-  <text x="22" y="550" class="sans kicker" fill="#18796B">AUTOMATIC CONTEXT</text>
+  <line x1="22" y1="158" x2="878" y2="158" stroke="#D7E0E5" stroke-width="1.2"/>
+  <text x="22" y="184" class="sans kicker" fill="#18796B">AUTOMATIC ACTIVATION</text>
 
   <g id="context-route">
-    <rect x="22" y="575" width="238" height="130" rx="8" fill="#E9F5F1" stroke="#6DAD9C" stroke-width="1.4"/>
-    <text x="42" y="612" class="sans title mono" fill="#155A50">/context</text>
-    <text x="42" y="641" class="sans small" fill="#23473F">Runs automatically when enabled</text>
-    <text x="42" y="661" class="sans small" fill="#23473F">for repos matched by your settings.</text>
+    <rect x="22" y="198" width="238" height="154" rx="8" fill="#E9F5F1" stroke="#6DAD9C" stroke-width="1.4"/>
+    <text x="42" y="232" class="sans title mono" fill="#155A50">/context</text>
+    <text x="42" y="267" class="sans small" fill="#23473F">Runs automatically when</text>
+    <text x="42" y="288" class="sans small" fill="#23473F">enabled for a matching repo.</text>
 
-    <rect x="332" y="575" width="238" height="130" rx="8" fill="#F4F7F6" stroke="#A9C9C0" stroke-width="1.4"/>
-    <text x="352" y="612" class="sans title" fill="#155A50">Matching guides</text>
-    <text x="352" y="641" class="sans small" fill="#405565">Repo map and language</text>
-    <text x="352" y="661" class="sans small" fill="#405565">notes for this codebase</text>
+    <rect x="332" y="198" width="238" height="154" rx="8" fill="#F4F7F6" stroke="#A9C9C0" stroke-width="1.4"/>
+    <text x="352" y="232" class="sans title" fill="#155A50">Finds matching guides</text>
+    <text x="352" y="267" class="sans small" fill="#405565">Uses repo and language</text>
+    <text x="352" y="288" class="sans small" fill="#405565">or saved guide choices.</text>
 
-    <rect x="642" y="575" width="236" height="130" rx="8" fill="#18384A"/>
-    <text x="662" y="612" class="sans title" fill="#FFFFFF">Assistant chat</text>
-    <text x="662" y="641" class="sans small" fill="#D8E4E9">Guides are available while</text>
-    <text x="662" y="661" class="sans small" fill="#D8E4E9">you use any command.</text>
+    <rect x="642" y="198" width="236" height="154" rx="8" fill="#18384A"/>
+    <text x="662" y="232" class="sans title" fill="#FFFFFF">Loaded into the chat</text>
+    <text x="662" y="267" class="sans small" fill="#D8E4E9">Build and test practices,</text>
+    <text x="662" y="288" class="sans small" fill="#D8E4E9">library versions, dependency</text>
+    <text x="662" y="309" class="sans small" fill="#D8E4E9">choices, and known pitfalls.</text>
 
-    <line x1="260" y1="640" x2="317" y2="640" stroke="#18796B" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
-    <line x1="570" y1="640" x2="627" y2="640" stroke="#18796B" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+    <line x1="260" y1="275" x2="317" y2="275" stroke="#18796B" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+    <line x1="570" y1="275" x2="627" y2="275" stroke="#18796B" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  </g>
+
+  <line x1="22" y1="382" x2="878" y2="382" stroke="#D7E0E5" stroke-width="1.2"/>
+  <text x="22" y="411" class="sans kicker" fill="#A74535">BUILD BETTER PRODUCTS</text>
+
+  <g id="develop-route">
+    <rect x="22" y="435" width="238" height="236" rx="9" fill="#18384A"/>
+    <text x="42" y="472" class="sans title mono" fill="#FFFFFF">/develop</text>
+    <text x="42" y="512" class="sans small" fill="#FFFFFF">Give it your goal, a pass/fail</text>
+    <text x="42" y="534" class="sans small" fill="#FFFFFF">check, and any constraints.</text>
+    <text x="42" y="580" class="sans small" fill="#FFFFFF">Or describe the task and let it</text>
+    <text x="42" y="602" class="sans small" fill="#FFFFFF">ask for any missing details.</text>
+
+    <rect x="332" y="435" width="238" height="100" rx="8" fill="#EAF2F6" stroke="#87A6B5" stroke-width="1.4"/>
+    <text x="352" y="470" class="sans title" fill="#18384A">Pick a playbook</text>
+    <text x="352" y="500" class="sans small" fill="#405565">Selects the workflow steps best</text>
+    <text x="352" y="522" class="sans small" fill="#405565">suited to that particular task.</text>
+
+    <rect x="332" y="555" width="238" height="116" rx="8" fill="#FFF2E8" stroke="#E2A37F" stroke-width="1.4"/>
+    <text x="352" y="590" class="sans title" fill="#783B2C">Shared principles</text>
+    <text x="352" y="620" class="sans small" fill="#66483F">Shared lab standards and best</text>
+    <text x="352" y="642" class="sans small" fill="#66483F">practices guide key decisions.</text>
+
+    <rect x="642" y="435" width="236" height="236" rx="8" fill="#E9F5F1" stroke="#6DAD9C" stroke-width="1.4"/>
+    <text x="662" y="470" class="sans title" fill="#155A50">Agent does the work</text>
+    <text x="662" y="512" class="sans small" fill="#23473F">Follows all of your constraints.</text>
+    <text x="662" y="558" class="sans small" fill="#23473F">Checks each result against the</text>
+    <text x="662" y="580" class="sans small" fill="#23473F">pass/fail goal you set.</text>
+    <text x="662" y="626" class="sans small" fill="#23473F">Revises the work as needed.</text>
+
+    <line x1="260" y1="478" x2="317" y2="478" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+    <line x1="260" y1="612" x2="317" y2="612" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+    <line x1="570" y1="485" x2="627" y2="510" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+    <line x1="570" y1="612" x2="627" y2="560" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
   </g>
 </svg>

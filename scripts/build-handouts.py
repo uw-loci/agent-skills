@@ -250,22 +250,7 @@ def load_and_validate(check_pdf: bool) -> dict:
 
 
 def render_html(data: dict) -> str:
-    skills = data["skills"]
-    manual_count = sum(1 for s in skills if s["manual_only"])
-    auto_names = [f"/{s['name']}" for s in skills if not s["manual_only"]]
-    auto_summary = (
-        f"{len(auto_names)} auto (<code>{', '.join(auto_names)}</code>)" if auto_names else "0 auto"
-    )
-
-    ev_html = []
-    for cmd_raw, use_raw in data["everyday_rows"]:
-        ev_html.append(
-            "<tr>"
-            f'<td class="ev-cmd"><code>{html.escape(strip_code(cmd_raw))}</code></td>'
-            f'<td class="ev-use">{format_inline(use_raw)}</td>'
-            "</tr>"
-        )
-
+    other_command_count = sum(len(rows) for rows in data["group_tables"].values())
     groups_html: list[str] = []
     for group_name, rows in data["group_tables"].items():
         items = []
@@ -286,9 +271,7 @@ def render_html(data: dict) -> str:
         "{{FINGERPRINT}}": data["fingerprint"],
         "{{VERSION}}": html.escape(data["version"]),
         "{{SVG}}": data["svg"],
-        "{{MANUAL_COUNT}}": str(manual_count),
-        "{{AUTO_SUMMARY}}": auto_summary,
-        "{{EVERYDAY_ROWS}}": "".join(ev_html),
+        "{{OTHER_COMMAND_COUNT}}": str(other_command_count),
         "{{COMMAND_GROUPS}}": "".join(groups_html),
     }
     out = data["template"]
