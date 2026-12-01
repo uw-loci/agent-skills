@@ -34,7 +34,7 @@ The former slug `fiji-imagej` is an alias for `fiji-ecosystem`. Accept it in `de
 
 | Slug | Guide | Triggers (orgs, repos, topics) | Companion guides |
 |---|---|---|---|
-| `fiji-ecosystem` | [`references/ecosystems/fiji-ecosystem.md`](references/ecosystems/fiji-ecosystem.md) | `scijava/*`, `imglib/*`, `scifio/*`, `imagej/*`, `fiji/*`, `apposed/*`, `pom-scijava`, Fiji update sites, ImageJ2, ImgLib2, SCIFIO, PyImageJ, ScyJava, Appose, Jaunch, jgo, SciJava Ops, `scikit-ops` | `java` (plus `python` for PyImageJ, ScyJava, Appose, or `scikit-ops`) |
+| `fiji-ecosystem` | [`references/ecosystems/fiji-ecosystem.md`](references/ecosystems/fiji-ecosystem.md) | `scijava/*`, `imglib/*`, `scifio/*`, `imagej/*`, `fiji/*`, `apposed/*`, `pom-scijava`, Fiji update sites, ImageJ2, ImgLib2, SCIFIO, PyImageJ, ScyJava, Appose, Jaunch, jgo, SciJava Ops, `scikit-ops` | `java` (when the repo tracks a `pom.xml`), `python` (for PyImageJ, ScyJava, Appose, or `scikit-ops`) |
 | `scijava` | [`references/ecosystems/fiji-ecosystem/scijava.md`](references/ecosystems/fiji-ecosystem/scijava.md) | `scijava/*`, `pom-scijava`, SciJava Ops, SciJava Common, Script Editor | `fiji-ecosystem`, `java` (plus `python` for ScyJava) |
 | `imagej` | [`references/ecosystems/fiji-ecosystem/imagej.md`](references/ecosystems/fiji-ecosystem/imagej.md) | `imagej/*`, `scifio/*`, ImageJ2, SCIFIO, ImageJ Ops, PyImageJ | `fiji-ecosystem`, `scijava`, `java` (plus `python` for PyImageJ) |
 | `fiji` | [`references/ecosystems/fiji-ecosystem/fiji.md`](references/ecosystems/fiji-ecosystem/fiji.md) | `fiji/*`, Fiji distribution | `fiji-ecosystem`, `imagej`, `scijava`, `java` |

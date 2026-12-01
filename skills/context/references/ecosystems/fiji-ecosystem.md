@@ -2,7 +2,7 @@
 
 Context guide for the multi-org **Fiji / ImageJ / SciJava / ImgLib2 / SCIFIO / Appose** bioimage software stack, which converges into the Fiji desktop application and its Python bridges.
 
-*Load alongside:* `../languages/java.md` (primary stack) and `../languages/python.md` (for `pyimagej`, `scyjava`, `appose-python`, or `scikit-ops`).
+*Load alongside:* `../languages/java.md` (when the repo tracks a `pom.xml`) and `../languages/python.md` (for `pyimagej`, `scyjava`, `appose-python`, or `scikit-ops`).
 
 This index loads for every Fiji-ecosystem repo. Per-org depth lives in the tier files under `fiji-ecosystem/`.
 
