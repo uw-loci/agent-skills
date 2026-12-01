@@ -58,7 +58,7 @@ See [ImageJ List of Update Sites](https://imagej.net/list-of-update-sites/):
 |---|---|---|
 | `scijava` | `scijava/*`: shared plumbing, Maven BOM, UI and scripting | [scijava.md](fiji-ecosystem/scijava.md) |
 | `imagej` | `imagej/*` and `scifio/*`: ImageJ 1.x, ImageJ2, SCIFIO | [imagej.md](fiji-ecosystem/imagej.md) |
-| `fiji` | `fiji/*`: the Fiji distribution | [fiji.md](fiji-ecosystem/fiji.md) |
+| `fiji` | `fiji/*`: the Fiji application (`fiji/fiji`) and individual bundled plugins | [fiji.md](fiji-ecosystem/fiji.md) |
 
 The context catalog loads tiers from repo triggers and companion lists. Task hint, not a loader rule: if a change depends on a repo in another tier (check `pom.xml`), read that tier too.
 
