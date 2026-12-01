@@ -27,15 +27,22 @@ Resolve `default_contexts` from `develop-config.md` per [`../develop/references/
 | Slug | Guide | Triggers (orgs, repos, topics) | Companion guides |
 |---|---|---|---|
 | `fiji-imagej` | [`references/ecosystems/fiji-imagej.md`](references/ecosystems/fiji-imagej.md) | `scijava/*`, `imglib/*`, `scifio/*`, `imagej/*`, `fiji/*`, `apposed/*`, `pom-scijava`, Fiji update sites, ImageJ2, ImgLib2, SCIFIO, PyImageJ, ScyJava, Appose, Jaunch, jgo, SciJava Ops, `scikit-ops` | `java` (plus `python` for PyImageJ, ScyJava, Appose, or `scikit-ops`) |
+| `scijava` | [`references/ecosystems/fiji-imagej/scijava.md`](references/ecosystems/fiji-imagej/scijava.md) | `scijava/*`, `pom-scijava`, SciJava Ops, SciJava Common, Script Editor | `java` (plus `python` for ScyJava) |
+| `imagej` | [`references/ecosystems/fiji-imagej/imagej.md`](references/ecosystems/fiji-imagej/imagej.md) | `imagej/*`, `scifio/*`, ImageJ2, SCIFIO, ImageJ Ops, PyImageJ | `scijava`, `java` (plus `python` for PyImageJ) |
+| `fiji` | [`references/ecosystems/fiji-imagej/fiji.md`](references/ecosystems/fiji-imagej/fiji.md) | `fiji/*`, Fiji distribution | `imagej`, `scijava`, `java` |
 | `tme-quant` | [`references/ecosystems/tme-quant.md`](references/ecosystems/tme-quant.md) | `uw-loci/tme-quant`, `uw-loci/fiji-curvealign`, `uw-loci/napari-curvealign`, `uw-loci/curvelets`, CurveAlign, CT-FIRE, `pycurvelets`, `curvelops` | `python` (plus `java` and `fiji-imagej` for `fiji-curvealign`) |
 | `qupath` | [`references/ecosystems/qupath.md`](references/ecosystems/qupath.md) *(starter draft)* | `uw-loci/qupath-*`, `qupath/qupath`, QP-CAT, QuIET, QuPath extensions | `python` (when Appose Python workers are involved) |
+
+Tier rows under `fiji-imagej` list their full companion chain, so each tier loads without resolving another tier first.
 
 ## Language guides
 
 | Slug | Guide | Triggers |
 |---|---|---|
-| `java` | [`references/languages/java.md`](references/languages/java.md) | Java and Maven repos across UW-LOCI, SciJava, ImageJ, Fiji, ImgLib2, SCIFIO (`pom.xml`, `.java`) |
-| `python` | [`references/languages/python.md`](references/languages/python.md) | Python and `uv` repos across UW-LOCI (`pyproject.toml`, `.py`, `pytest`, `ruff`, `napari`, `pyimagej`, `appose-python`) |
+| `java` | [`references/languages/java.md`](references/languages/java.md) | Any repo with a `pom.xml` at any depth |
+| `python` | [`references/languages/python.md`](references/languages/python.md) | Any repo with a `pyproject.toml` at any depth |
+
+Language rows match by file presence anywhere in the repo tree. In a git checkout, match tracked files only (`git ls-files`), so ignored build output does not trigger a load.
 
 ## Configuring default guides (`/context configure`)
 
