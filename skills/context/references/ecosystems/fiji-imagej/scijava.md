@@ -7,6 +7,7 @@ Context for the `github.com/scijava` repositories: the shared plumbing (IoC and 
 ## Maven BOM and parent
 
 - **BOM synchronization:** `scijava/pom-scijava` is the authoritative Bill of Materials kept in sync with `Fiji-latest`. Never inherit from the obsolete `fiji/pom-fiji`. Temporary version-property pins in a component's `pom.xml` are acceptable when a newly released dependency is not yet managed by a released `pom-scijava`; always remove obsolete pins whenever updating the `pom-scijava` parent version.
+- **Parent chain:** `pom-scijava` inherits from `pom-scijava-base`, which holds the shared plugin configuration.
 
 ## Where to look for X
 
