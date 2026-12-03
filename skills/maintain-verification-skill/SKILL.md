@@ -31,7 +31,7 @@ Find the project-local verification skill whose body has Launch and Drive sectio
 
 ### 1. Index hygiene
 
-Read the feature map `README.md` and list its sibling feature files. Fix missing, extra, duplicate, or dead entries. Keep this lightweight with no generated inventory boilerplate.
+Read the feature map `README.md` and list its sibling feature files. Fix missing, extra, duplicate, or dead entries. Keep this lightweight with no generated inventory boilerplate. Also check the repository's root `AGENTS.md` to confirm it links to this `verify-*` skill and `https://github.com/uw-loci/agent-skills`. If that note is missing or points to a renamed path, report it to the user instead of editing `AGENTS.md` outside this pass's edit scope.
 
 ### 2. Source wave
 

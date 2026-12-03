@@ -47,6 +47,16 @@ Run its own instructions end to end once: launch, doctor, drive one mapped featu
 
 A generated skill that was never executed is a draft, not a deliverable. If you proved it in a stand-in environment (such as a container instead of a fresh VM, or a local stack instead of a remote one), list every setup step the stand-in performed that the real target will not.
 
-## 5. Offer the maintenance loop
+## 5. Link the skill from the repository's `AGENTS.md`
+
+After Step 4 passes, update the target repository's root `AGENTS.md` (or create a short `AGENTS.md` if none exists) with a concise verification note. Include:
+
+- The path to `<skills>/verify-<app>/` and when agents should run it to prove changes end to end.
+- A link to `https://github.com/uw-loci/agent-skills`, stating that `/create-verification-skill` from that kit generated this skill.
+- How sibling skills use it. State that `/develop` prefers a repository's `verify-*` skill for end-to-end verification, and `/maintain-verification-skill` audits and updates the skill and its feature map as the repository changes.
+
+Keep all existing `AGENTS.md` sections intact.
+
+## 6. Offer the maintenance loop
 
 Point the user at `/maintain-verification-skill` for keeping the verification skill and feature map accurate as the project evolves. Suggest a cadence only if they ask.
