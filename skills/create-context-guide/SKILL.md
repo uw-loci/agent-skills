@@ -52,7 +52,7 @@ Use this structure for **language guides**:
 
 If any detail cannot be verified from code or the domain owner yet, mark it visibly under an **Open items for maintainer review** checklist and flag the guide as a starter draft rather than guessing.
 
-Apply the **unslop** skill to strip filler and vague prose.
+Read and apply [unslop](../unslop/SKILL.md) to strip filler and vague prose.
 
 ## 3. Register and verify
 

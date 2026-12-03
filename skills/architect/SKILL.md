@@ -15,4 +15,4 @@ If the user invokes `/architect` without naming a feature, change, or boundary, 
    - **Standalone `/architect` (or any breaking, public-API, or contested boundary change inside `/develop`):** Stop and wait for user approval before writing production code.
    - **Reversible internal boundary choice during an active `/develop` run:** Record the chosen shape and rationale concisely, then continue with the playbook.
 
-For a large or contested design, offer the **arena** skill instead of sketching alone (check `delegation_policy` in `develop-config.md` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md); under `single-agent`, ask before launching parallel candidates and note the token multiplier).
+For a large or contested design, offer the [arena](../arena/SKILL.md) skill instead of sketching alone (check `delegation_policy` in `develop-config.md` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md); under `single-agent`, ask before launching parallel candidates and note the token multiplier).

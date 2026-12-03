@@ -44,8 +44,6 @@ LINK_CHECK_DOCS = [
     REPO_ROOT / "docs" / "quick-reference.md",
     REPO_ROOT / "docs" / "harness.md",
     REPO_ROOT / "docs" / "validation.md",
-    REPO_ROOT / "skills" / "develop" / "SKILL.md",
-    REPO_ROOT / "skills" / "develop" / "references" / "config-and-subagents.md",
 ]
 EXPECTED_PDF_PAGES = 2
 STALE_PATTERN = re.compile(
@@ -168,7 +166,7 @@ def validate_svg(path: Path) -> tuple[str, str]:
 def validate_links(ignore: set[Path] | None = None) -> list[str]:
     ignored = {p.resolve() for p in (ignore or set())}
     broken: list[str] = []
-    for doc in LINK_CHECK_DOCS:
+    for doc in [*LINK_CHECK_DOCS, *sorted(SKILLS_DIR.rglob("*.md"))]:
         if not doc.is_file():
             continue
         body = re.sub(r"```.*?```", "", read_text(doc), flags=re.DOTALL)

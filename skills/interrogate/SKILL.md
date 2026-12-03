@@ -12,7 +12,7 @@ Adversaries try to break a change or design. A finding survives only when an act
 
 Use the files, commit, PR, or design document the user names. Otherwise use the current branch diff from its merge base with the repository's default branch (including uncommitted working-tree changes). If there is no named target and the branch diff is empty, ask the user what code, commit, or design they want reviewed.
 
-Restate the intent using the **in-your-own-words** skill from the user's message, commits, and PR description. Ask the user if the intent is unclear.
+Read and follow [in-your-own-words](../in-your-own-words/SKILL.md) to restate the intent from the user's message, commits, and PR description. Ask the user if the intent is unclear.
 
 ## Fan out
 

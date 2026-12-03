@@ -10,12 +10,12 @@ disable-model-invocation: true
 
 If the user invokes `/teach` without naming a topic, subsystem, file, or change, ask what they want explained and what they are trying to do with it (onboarding, debugging, reviewing, or modifying it).
 
-Teach sits on top of `how` and `why`. Orient yourself in the code, then run `how` for runtime behavior and `why` for design history and tradeoffs. Blend what they find into one plain explanation, lead with what matters to the reader, and go deeper when they ask. Reword freely for teaching, but keep `why`'s confidence labels intact (its hedges are factual findings, not style).
+Teach sits on top of [how](../how/SKILL.md) and [why](../why/SKILL.md). Orient yourself in the code, then run `how` for runtime behavior and `why` for design history and tradeoffs. Blend what they find into one plain explanation, lead with what matters to the reader, and go deeper when they ask. Reword freely for teaching, but keep `why`'s confidence labels intact (its hedges are factual findings, not style).
 
 ## Approach
 
 1. **Choose the core takeaways.** Pick the few things the reader should walk away understanding based on why they are asking (changing it, reviewing it, debugging it, or learning it) and what they already know from the conversation. Skip what they plainly already know and focus depth where their question sits.
-2. **Delegate discovery to `how` and `why`.** Read enough code to orient yourself, then run `how` and `why` and combine their findings. Respect `delegation_policy` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md): run `how` via its read-only subagent alongside `why` when subagents are enabled, or run them sequentially in the main session under `single-agent`. Match depth to the question (both for a subsystem; one may suffice for a small change).
+2. **Delegate discovery to `how` and `why`.** Read enough code to orient yourself, then read and run [how](../how/SKILL.md) and [why](../why/SKILL.md) and combine their findings. Respect `delegation_policy` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md): run `how` via its read-only subagent alongside `why` when subagents are enabled, or run them sequentially in the main session under `single-agent`. Match depth to the question (both for a subsystem; one may suffice for a small change).
 3. **Start with a plain definition, then build up.**
    - Name the thing and say what it is in everyday engineering terms, then tie it to this codebase ("in X, we use this to ...").
    - Walk through what happens when a user or caller runs the workflow (for example, loads a dataset, triggers a transform, or calls an API) when concrete flow makes the idea click. Listing functions and constants is reference, not teaching.
@@ -32,7 +32,7 @@ Teach sits on top of `how` and `why`. Orient yourself in the code, then run `how
 
 ## Style
 
-Run every explanation through **unslop**, written in plain spoken English the way you would explain it to a colleague:
+Read and apply [unslop](../unslop/SKILL.md) to every explanation, written in plain spoken English the way you would explain it to a colleague:
 
 - State the concrete mechanism rather than metaphors or previews. Target density: "Cache eviction runs in two steps, one for the lookup entry and one for the backing array. When memory exceeds the limit, both the entry and its pixel buffer are released."
 - Use normal sentence case, no em dashes, and short sentences (one or two commas at most).

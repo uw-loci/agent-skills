@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Find what a change breaks somewhere else before it ships.
 
-Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it is shaped that way. Blast radius tells you what it breaks somewhere else.
+Companion to [how](../how/SKILL.md) and [why](../why/SKILL.md). `how` tells you what the code does. `why` tells you why it is shaped that way. Blast radius tells you what it breaks somewhere else.
 
 Listing the callers is not the job. Anyone can grep those in a second. The job is the breakage grep will not show you.
 
@@ -39,7 +39,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 3. **Look where grep stops.** Read the source of any library you call, and check its pinned version and any local patches. Trace runtime ordering and boundaries: event loops, background threads, lifecycle teardown, UI versus worker threads, plugin discovery, serialized formats (JSON, binary, database columns), another language reading the same data, feature flags, and code three hops downstream.
 4. **Be honest about each risk.** Give each risk a realistic chance of happening and a concrete impact. Keep confirmed risks and list checked-and-cleared items separately. Cite a real `file:line`. A search that finds nothing is still an answer. Never fabricate a caller or API.
 5. **Prove the core safety fact.** Write a focused script or test in a temporary directory (or clean it up afterward unless promoted into the test suite), run it against the real code, and record the output.
-6. **Optional multi-perspective check.** For a wide or high-stakes change, offer to run **arena** to compare multiple independent blast-radius analyses. Check `delegation_policy` in `develop-config.md` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md); under `single-agent`, ask the user first and note the parallel token cost before spawning subagents.
+6. **Optional multi-perspective check.** For a wide or high-stakes change, offer to run [arena](../arena/SKILL.md) to compare multiple independent blast-radius analyses. Check `delegation_policy` in `develop-config.md` per [`../develop/references/config-and-subagents.md`](../develop/references/config-and-subagents.md); under `single-agent`, ask the user first and note the parallel token cost before spawning subagents.
 
 ## What to hand back
 
@@ -49,6 +49,6 @@ Step 4 is usually one small script that imports the same library the app ships a
 - **Cleared.** What you checked and why it is safe.
 - **Before you merge.** The cheapest test or reproduction that catches the real bug, including any script you wrote.
 
-Run your writeup through **unslop**, cite real code, and remove any sensitive or private data before posting publicly.
+Read and apply [unslop](../unslop/SKILL.md) to your writeup, cite real code, and remove any sensitive or private data before posting publicly.
 
 **Reply:** the writeup above, with the core safety fact either proven or marked unproven.

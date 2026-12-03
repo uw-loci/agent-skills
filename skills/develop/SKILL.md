@@ -25,11 +25,11 @@ The Principles section below grounds engineering choices. In your reply, name ea
 - Ecosystem and language context: resolve `default_contexts` per `references/config-and-subagents.md` (default `auto`) and consult [`../context/SKILL.md`](../context/SKILL.md) so you load only the configured or repo-matching ecosystem and language guides before planning or editing.
 - Starting any subagent: follow `references/config-and-subagents.md` Section 4. Make the first line of every subagent kickoff `Read <path>/worker.md before anything else.`, where `<path>` is the absolute path of this skill's directory. Keep the rest of the kickoff focused on the goal, scope, verification criteria, and this skill's directory path for implementation delegates.
 - Empirical forks: when a quick experiment settles a design or behavioral question, prototype it per `playbooks/prototype.md` instead of guessing.
-- Code changes: name the data shape first. Across a public/shared interface or module boundary, run **architect**. For side-by-side competing designs, run **arena** (respecting `delegation_policy`). For adversarial diff or design review, run **interrogate** (respecting `delegation_policy`). For hidden breakage beyond a diff, run **blast-radius**.
-- Prose (replies included): apply **unslop**. For docs, RFCs, READMEs, PR descriptions, and commit messages, apply **technical-writing**.
-- Before commit and review: self-review the diff to cut filler, dead code, and common AI writing patterns, then run **audit-comments**.
-- Verification: prefer the project's `verify-*` skill when present (or offer to create one with **create-verification-skill**). Otherwise drive the real app, CLI, API, or library directly. Never treat "it compiles" as proof.
-- Recurring agent mistakes: use **correct** to encode the constraint in architecture, types, lint, or tests rather than adding more prompt prose.
+- Code changes: name the data shape first. Across a public/shared interface or module boundary, run [architect](../architect/SKILL.md). For side-by-side competing designs, run [arena](../arena/SKILL.md) (respecting `delegation_policy`). For adversarial diff or design review, run [interrogate](../interrogate/SKILL.md) (respecting `delegation_policy`). For hidden breakage beyond a diff, run [blast-radius](../blast-radius/SKILL.md).
+- Prose (replies included): read and apply [unslop](../unslop/SKILL.md). For docs, RFCs, READMEs, PR descriptions, and commit messages, read and apply [technical-writing](../technical-writing/SKILL.md).
+- Before commit and review: self-review the diff to cut filler, dead code, and common AI writing patterns, then run [audit-comments](../audit-comments/SKILL.md).
+- Verification: prefer the project's `verify-*` skill when present (or offer to create one with [create-verification-skill](../create-verification-skill/SKILL.md)). Otherwise drive the real app, CLI, API, or library directly. Never treat "it compiles" as proof.
+- Recurring agent mistakes: use [correct](../correct/SKILL.md) to encode the constraint in architecture, types, lint, or tests rather than adding more prompt prose.
 
 ## Principles
 

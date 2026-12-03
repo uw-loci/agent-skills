@@ -66,7 +66,7 @@ Diátaxis organizes documentation into four distinct modes. One document, one mo
 
 ## Voice and repository specifics
 
-- Apply the **unslop** skill to every document this skill touches. That skill owns the AI-pattern catalog: AI vocabulary, filler, hedging, and formatting tells.
+- Read and apply [unslop](../unslop/SKILL.md) to every document this skill touches. That skill owns the AI-pattern catalog: AI vocabulary, filler, hedging, and formatting tells.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste verbose logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Match the target language or repository's indentation convention in code snippets (for example, spaces in Python and YAML; never introduce tabs where they break syntax or style checks). Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

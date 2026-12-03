@@ -8,6 +8,6 @@ This is the one playbook where strict polish and production abstractions invert.
 2. **Build throwaway in isolation.** Work in an isolated scratch directory or throwaway branch, completely separate from production source. Use the lightest stack that exercises the question (minimal HTML/CSS/JS, a small standalone script, or a minimal test driver). No production abstractions or full test suites.
 3. **Compare concrete variants.** When choosing between 2 to 3 competing directions, structure the prototype so you can compare them directly side by side (a simple switcher or side-by-side script output).
 4. **Observe on the real target.** For visual choices, render and inspect screenshots or live output. For behavioral or performance choices, run and print the real timings or outputs. The observation is the deliverable.
-5. **Recommend and hand off.** Present variants explored, observed evidence, tradeoffs, and a concrete recommendation. State plainly that the prototype is throwaway. Hand the chosen direction to [Feature](feature.md) (or **architect**) for the real implementation.
+5. **Recommend and hand off.** Present variants explored, observed evidence, tradeoffs, and a concrete recommendation. State plainly that the prototype is throwaway. Hand the chosen direction to [Feature](feature.md) (or [architect](../../architect/SKILL.md)) for the real implementation.
 
 **Reply:** variants explored, observed evidence, tradeoffs, principles applied, recommendation, and the scratch path.
