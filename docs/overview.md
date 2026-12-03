@@ -22,13 +22,13 @@ This repository is a folder of plain Markdown checklists ("skills") that add `/`
 Your coding assistant parses only two things from this repository:
 
 1. **Registration** (`skills.json`, symlinks, or Windows directory junctions) so it discovers the skill folders.
-2. **YAML frontmatter** at the top of each `SKILL.md` (`name`, `description`, and `disable-model-invocation: true` on 19 skills so only `/context` auto-triggers).
+2. **YAML frontmatter** at the top of each `SKILL.md` (`name`, `description`, and `disable-model-invocation: true` on 20 skills so only `/context` auto-triggers).
 
 Everything else (playbook selection, principle loading, `develop-config.md` overlays, `worker.md` subagent handoffs, and sibling command calls) is plain Markdown read by the model. Nothing is compiled or hidden.
 
 ### Where things live on disk
 
-- `skills/<name>/SKILL.md` holds all 20 slash commands.
+- `skills/<name>/SKILL.md` holds all 21 slash commands.
 - `skills/develop/playbooks/` holds the 7 task playbooks (investigation, bug fix, feature, refactoring, prototype, multi-phase plan, and opening a PR).
 - `skills/develop/references/principles/` holds the 15 engineering principles (read on demand by `/develop`, kept out of `/` menus).
 - `skills/develop/worker.md` and `skills/develop/references/config-and-subagents.md` define subagent kickoff rules, tool mappings, and config lookup across assistants (no separate `agents/` folder is shipped).
@@ -44,6 +44,6 @@ Everything else (playbook selection, principle loading, `develop-config.md` over
 
 ## Related guides
 
-- [Quick reference](quick-reference.md) lists all 20 installed `/` commands and settings.
+- [Quick reference](quick-reference.md) lists all 21 installed `/` commands and settings.
 - [Cross-assistant discovery reference](harness.md) documents install paths, Windows notes, and optional custom agent wrappers.
 - [Validation checklist](validation.md) verifies repository integrity, installed links, and subagent wiring.

@@ -104,7 +104,7 @@ Always inspect your active subagent tool schema before asking the user for model
 | **Isolated parallel work (`/arena`, `/interrogate`)** | Separate git worktrees (`git worktree add`) or OS temp directories (`$env:TEMP` in PowerShell / `%TEMP%` in cmd on Windows; `/tmp` on macOS and Linux) | `invoke_subagent` with `Workspace: "share"` (new isolated workspace sharing the `.git` directory, like `git worktree`) or `"branch"` (isolated clone), or separate git worktrees / OS temp directories | `Agent` with `isolation: "worktree"` (or separate git worktrees / OS temp directories) | Separate git worktrees (or OS temp directories) |
 | **Todo / step tracking** | Native task list if available; otherwise a concise checklist in replies | `update_steps` and `update_focus` | `TodoWrite` (or concise checklist in non-interactive mode) | Native todo list tool |
 | **Structured user questions** | Native question prompt (multi-select when available) or numbered options in chat | `ask_question` (`is_multi_select: true` for checklists) | `AskUserQuestion` (`multiSelect: true`, up to 4 options per question; plain numbered options in `-p` mode) | `AskQuestion` (multi-select when available, or numbered options) |
-| **Invoke sibling skill** | Read `../<name>/SKILL.md` directly and follow it | Read `../<name>/SKILL.md` directly and follow it | Read `../<name>/SKILL.md` directly (19 of 20 skills set `disable-model-invocation: true`, so read directly instead of using the `Skill` tool) | Read `../<name>/SKILL.md` directly and follow it |
+| **Invoke sibling skill** | Read `../<name>/SKILL.md` directly and follow it | Read `../<name>/SKILL.md` directly and follow it | Read `../<name>/SKILL.md` directly (20 of 21 skills set `disable-model-invocation: true`, so read directly instead of using the `Skill` tool) | Read `../<name>/SKILL.md` directly and follow it |
 | **Auto-discover and configure context guides (`/context`)** | `skills/context/SKILL.md` omits `disable-model-invocation` so matching guides load automatically (or via `/context`, `/context <slug>`, `/context configure`) | Progressive discovery loads `skills/context/SKILL.md` on matching repos and languages | Model-invocable `context` skill auto-triggers on matching repos and languages | Model-invocable `context` skill auto-triggers on matching repos and languages |
 
 ## 6. Session transcript locations for `/reflect`
@@ -119,7 +119,7 @@ Stay strictly inside the active workspace's session history. Never read transcri
 ## 7. Graceful fallbacks
 
 - **No subagent tool available, or `delegation_policy: single-agent`:** Execute delegated steps sequentially in the main session, and re-read the full `git diff` critically before verifying. Under `single-agent`, do not autonomously escalate to multi-agent `/arena` or `/interrogate` fan-out without asking the user first and noting the token multiplier.
-- **No image-generation tool (`/teach`):** Draw incremental Mermaid or ASCII diagrams instead.
+- **No image-generation tool (`/diagram`, `/teach`):** Draw incremental Mermaid, SVG, or ASCII diagrams instead.
 - **No project `verify-*` skill yet:** Drive the real app, CLI, library, or endpoint with local tools, and offer `/create-verification-skill` when repeatable verification would help.
 
 ## 8. Developer aides and command discovery
@@ -127,7 +127,7 @@ Stay strictly inside the active workspace's session history. Never read transcri
 Two human-facing aides document how this kit fits together and how to invoke every installed command:
 
 - **System overview (at a glance):** `<repo_path>/docs/overview.md` and `<repo_path>/docs/assets/architecture-overview.svg` (or `https://github.com/uw-loci/agent-skills/blob/main/docs/overview.md`)
-- **Quick reference (all 20 commands):** `<repo_path>/docs/quick-reference.md` (or `https://github.com/uw-loci/agent-skills/blob/main/docs/quick-reference.md`)
+- **Quick reference (all 21 commands):** `<repo_path>/docs/quick-reference.md` (or `https://github.com/uw-loci/agent-skills/blob/main/docs/quick-reference.md`)
 - **Printable 2-page PDF handout:** `<repo_path>/docs/handouts/agent-skills-handout.pdf` (or `https://github.com/uw-loci/agent-skills/blob/main/docs/handouts/agent-skills-handout.pdf`)
 
 When a user asks what commands exist, seems unsure which skill to use, or misuses a skill (for example, asking `/why` for current runtime behavior or expecting `/sharpen` to edit files), point them to the matching command and link the quick reference (prefer the local `<repo_path>/docs/` path when `repo_path` exists on disk, or the GitHub URL for static copies).

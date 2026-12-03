@@ -1,15 +1,15 @@
 # uw-loci/agent-skills
 
-A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **20 skills** centered on `/develop`, **7 playbooks**, **15 engineering principles**, and **5 UW-LOCI context guides**.
+A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **21 skills** centered on `/develop`, **7 playbooks**, **15 engineering principles**, and **5 UW-LOCI context guides**.
 
 [![How uw-loci/agent-skills fits together](docs/assets/architecture-overview.svg)](docs/overview.md)
 
-Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Quick reference](docs/quick-reference.md) for all 20 `/` commands, or download the double-sided [2-page printable handout (PDF)](docs/handouts/agent-skills-handout.pdf).
+Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Quick reference](docs/quick-reference.md) for all 21 `/` commands, or download the double-sided [2-page printable handout (PDF)](docs/handouts/agent-skills-handout.pdf).
 
 ## New to Agent Skills? (FAQ)
 
 - **What is a skill?** A skill is a folder containing a Markdown file (`SKILL.md`) with a short YAML header (`name` and `description`) followed by instructions for your AI coding assistant. Installing this repository registers those folders so typing `/` in chat runs a repeatable workflow instead of retyping long prompts.
-- **How does this repository interact with my assistant?** There is no runtime binary or background service. Installation links this local git clone into your assistant's skill directory, and your personal preferences live outside the repo in `~/.agents/develop-config.md`. Nineteen of the 20 skills run only when you type `/<command>`. Only `/context` activates automatically when you open a matching UW-LOCI repository.
+- **How does this repository interact with my assistant?** There is no runtime binary or background service. Installation links this local git clone into your assistant's skill directory, and your personal preferences live outside the repo in `~/.agents/develop-config.md`. Twenty of the 21 skills run only when you type `/<command>`. Only `/context` activates automatically when you open a matching UW-LOCI repository.
 - **Where should I start on day one?** Start with `/develop` (state your goal and how to verify it worked, or run `/develop` alone and answer its questions) and `/how` (to explore unfamiliar code). In any project repository where you want repeatable end-to-end proof, run `/create-verification-skill` once. Ignore the remaining commands until you need them.
 - **Where can I read more about customizing my assistant?** See the open standard at [agentskills.io](https://agentskills.io) and official guides for [VS Code / GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Cursor](https://cursor.com/docs/skills) (plus Antigravity paths in [docs/harness.md](docs/harness.md)).
 
@@ -28,7 +28,7 @@ Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Q
    Read AGENTS.md and install these skills for me.
    ```
 3. Answer the setup prompts (coding assistant, global versus per-repo scope, live link versus copy, subagent delegation policy, parallel subagent count, effort-tier models, and automatic context guides).
-4. Let the assistant write `~/.agents/develop-config.md`, link all 20 skills without modifying `skills/`, and run [docs/validation.md](docs/validation.md).
+4. Let the assistant write `~/.agents/develop-config.md`, link all 21 skills without modifying `skills/`, and run [docs/validation.md](docs/validation.md).
 5. Open a **new chat session** (or reload your IDE window) so your assistant loads the linked skills.
 
 > **Updating, tuning, or uninstalling:** Run `git pull` inside your clone, then re-run [docs/validation.md](docs/validation.md). Edit `~/.agents/develop-config.md` (or run `/context configure`) at any time to adjust models, delegation, or repo guides. See [docs/installing.md](docs/installing.md) for removal steps.
@@ -57,12 +57,12 @@ Five commands cover most daily work:
 | `/interrogate` | Adversarial review of your diff or design where only run-proven findings survive |
 | `/context` | Auto-loads matching UW-LOCI repo maps (`fiji-ecosystem`, `tme-quant`, `qupath`) and `java` or `python` guides; run `/context configure` to change defaults |
 
-See **[docs/quick-reference.md](docs/quick-reference.md)** for all 20 commands, defaults, and configuration settings.
+See **[docs/quick-reference.md](docs/quick-reference.md)** for all 21 commands, defaults, and configuration settings.
 
 ## Documentation
 
 - **[docs/overview.md](docs/overview.md):** First-5-minutes walkthrough, disk layout, host-enforced versus prompt behavior, and escape hatches.
-- **[docs/quick-reference.md](docs/quick-reference.md):** Complete reference for all 20 `/` commands and `develop-config.md` settings.
+- **[docs/quick-reference.md](docs/quick-reference.md):** Complete reference for all 21 `/` commands and `develop-config.md` settings.
 - **[docs/handouts/agent-skills-handout.pdf](docs/handouts/agent-skills-handout.pdf):** Double-sided printable 2-page handout (regenerated from source docs and [architecture-overview.svg](docs/assets/architecture-overview.svg) via [scripts/build-handouts.py](scripts/build-handouts.py)).
 - **[AGENTS.md](AGENTS.md):** Agent-facing router to the task guides.
 - **[docs/installing.md](docs/installing.md):** Installation, configuration, updates, and removal.

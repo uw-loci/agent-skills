@@ -1,6 +1,6 @@
 # Quick reference
 
-All 20 `/` commands exposed after installing `uw-loci/agent-skills`. For an overview, see [How uw-loci/agent-skills works](overview.md). For the printable version, open [agent-skills-handout.pdf](handouts/agent-skills-handout.pdf).
+All 21 `/` commands exposed after installing `uw-loci/agent-skills`. For an overview, see [How uw-loci/agent-skills works](overview.md). For the printable version, open [agent-skills-handout.pdf](handouts/agent-skills-handout.pdf).
 
 Install the skills by opening this repository in your coding assistant and saying, "Read AGENTS.md and install these skills." Start a new chat when the setup is done. Most tasks start with `/develop`.
 
@@ -56,6 +56,7 @@ Run these inside a target project repository so `/develop` can launch, drive, an
 |---|---|
 | `/technical-writing` | Write or edit docs, RFCs, PR descriptions, or commit messages |
 | `/unslop` | Remove filler and vague wording from prose |
+| `/diagram` | Create or review readable diagrams, schematics, and visual overviews (draft) |
 
 ### Create and update skills and guides
 

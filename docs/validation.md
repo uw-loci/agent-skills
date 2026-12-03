@@ -8,8 +8,8 @@ All checks below are **read-only** against the repository and target codebase. D
 
 ## Expected inventory (source of truth)
 
-- **20 skills under `skills/`:**
-  `architect`, `arena`, `audit-comments`, `blast-radius`, `context`, `correct`, `create-context-guide`, `create-verification-skill`, `develop`, `how`, `in-your-own-words`, `interrogate`, `maintain-verification-skill`, `reflect`, `sharpen`, `tdd`, `teach`, `technical-writing`, `unslop`, `why`
+- **21 skills under `skills/`:**
+  `architect`, `arena`, `audit-comments`, `blast-radius`, `context`, `correct`, `create-context-guide`, `create-verification-skill`, `develop`, `diagram`, `how`, `in-your-own-words`, `interrogate`, `maintain-verification-skill`, `reflect`, `sharpen`, `tdd`, `teach`, `technical-writing`, `unslop`, `why`
 - **7 playbooks under `skills/develop/playbooks/`:**
   `bug-fix.md`, `feature.md`, `investigation.md`, `multi-phase-plan.md`, `opening-a-pr.md`, `prototype.md`, `refactoring.md`
 - **15 principles under `skills/develop/references/principles/`:**
@@ -25,12 +25,12 @@ All checks below are **read-only** against the repository and target codebase. D
 
 Run these checks against the local `uw-loci/agent-skills` clone (`<REPO>`):
 
-1. **Skill count and frontmatter:** Confirm all 20 expected directories exist under `<REPO>/skills/`, no unexpected extra skill directories exist, and every `SKILL.md` starts with valid YAML frontmatter delimited by `---` lines whose `name:` matches its directory name and has a non-empty `description:`.
+1. **Skill count and frontmatter:** Confirm all 21 expected directories exist under `<REPO>/skills/`, no unexpected extra skill directories exist, and every `SKILL.md` starts with valid YAML frontmatter delimited by `---` lines whose `name:` matches its directory name and has a non-empty `description:`.
 2. **Router, context, and supporting files:** Confirm `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, all 7 playbooks, all 15 principle files, all 8 context guides under `skills/context/references/`, all 3 files under `skills/create-verification-skill/references/feature-map-example/`, `CLAUDE.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `scripts/build-handouts.py`, `scripts/handout-template.html`, and `.github/workflows/ci.yml` exist and are non-empty.
 3. **No stale upstream or retired references:** Search `skills/`, `AGENTS.md`, `docs/harness.md`, `docs/overview.md`, and `docs/quick-reference.md` for leftover references that should no longer exist in operational instructions:
    - `poteto-mode`, `poteto-agent`, `comment-sicko`, `pstack-models`, `cursor-team-kit`, `/deslop`, `no-comments`, `control-ui`, `control-cli`, `principle-` (outside `CHANGELOG.md`), `.cursor/plugins`, `claude-opus-5-5`, `claude-fable-5-2`.
    - Zero hits expected across `skills/`, `AGENTS.md`, `docs/harness.md`, `docs/overview.md`, and `docs/quick-reference.md`.
-4. **Developer aides parity and PDF freshness check:** Run `python "<REPO>/scripts/build-handouts.py" --check` (or `uv run --no-project python "<REPO>/scripts/build-handouts.py" --check`) to verify `docs/quick-reference.md` lists the exact 20 skills under `skills/`, Page 1 commands before `## Other commands` match the slash commands in `docs/assets/architecture-overview.svg` with zero overlap on Page 2, `docs/assets/architecture-overview.svg` is valid XML, all relative doc links resolve, zero stale references exist, and `docs/handouts/agent-skills-handout.pdf` has 2 pages matching the current input fingerprint.
+4. **Developer aides parity and PDF freshness check:** Run `python "<REPO>/scripts/build-handouts.py" --check` (or `uv run --no-project python "<REPO>/scripts/build-handouts.py" --check`) to verify `docs/quick-reference.md` lists the exact 21 skills under `skills/`, Page 1 commands before `## Other commands` match the slash commands in `docs/assets/architecture-overview.svg` with zero overlap on Page 2, `docs/assets/architecture-overview.svg` is valid XML, all relative doc links resolve, zero stale references exist, and `docs/handouts/agent-skills-handout.pdf` has 2 pages matching the current input fingerprint.
 
 ### Quick verification commands (Suite 1)
 
@@ -39,7 +39,7 @@ Run these checks against the local `uw-loci/agent-skills` clone (`<REPO>`):
 $repo = "<REPO>"
 $errors = 0
 
-$expectedSkills = @('architect','arena','audit-comments','blast-radius','context','correct','create-context-guide','create-verification-skill','develop','how','in-your-own-words','interrogate','maintain-verification-skill','reflect','sharpen','tdd','teach','technical-writing','unslop','why')
+$expectedSkills = @('architect','arena','audit-comments','blast-radius','context','correct','create-context-guide','create-verification-skill','develop','diagram','how','in-your-own-words','interrogate','maintain-verification-skill','reflect','sharpen','tdd','teach','technical-writing','unslop','why')
 $actualSkills = @(Get-ChildItem -Directory "$repo\skills" | Select-Object -ExpandProperty Name | Sort-Object)
 $skillDiff = Compare-Object $expectedSkills $actualSkills
 if ($skillDiff) { Write-Error "Skill directory mismatch: $($skillDiff | Out-String)"; $errors++ }
@@ -95,7 +95,7 @@ if ($gciErr) { Write-Error "Failed to enumerate scan targets: $gciErr"; $errors+
 $stale = if ($scanFiles.Count -gt 0) { @(Select-String -Path $scanFiles -Pattern 'poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|/deslop|no-comments|control-ui|control-cli|principle-|\.cursor/plugins|claude-opus-5-5|claude-fable-5-2') } else { @() }
 if ($stale.Count -gt 0) { $stale | ForEach-Object { Write-Error "Stale ref: $_" }; $errors++ }
 
-"Skills: $($actualSkills.Count)/20 | Playbooks: $($playbooks.Count)/7 | Principles: $($principles.Count)/15 | Contexts: $($contexts.Count)/8 | Stale refs: $($stale.Count) | Errors: $errors"
+"Skills: $($actualSkills.Count)/21 | Playbooks: $($playbooks.Count)/7 | Principles: $($principles.Count)/15 | Contexts: $($contexts.Count)/8 | Stale refs: $($stale.Count) | Errors: $errors"
 if ($errors -gt 0) { exit 1 }
 ```
 
@@ -104,7 +104,7 @@ if ($errors -gt 0) { exit 1 }
 REPO="<REPO>"
 ERRORS=0
 
-EXPECTED_SKILLS="architect arena audit-comments blast-radius context correct create-context-guide create-verification-skill develop how in-your-own-words interrogate maintain-verification-skill reflect sharpen tdd teach technical-writing unslop why"
+EXPECTED_SKILLS="architect arena audit-comments blast-radius context correct create-context-guide create-verification-skill develop diagram how in-your-own-words interrogate maintain-verification-skill reflect sharpen tdd teach technical-writing unslop why"
 ACTUAL_SKILLS="$(find "$REPO/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | LC_ALL=C sort | tr '\n' ' ' | sed 's/ $//')"
 if [ "$ACTUAL_SKILLS" != "$EXPECTED_SKILLS" ]; then
     echo "FAIL: skill directory mismatch" >&2
@@ -183,7 +183,7 @@ else
     ERRORS=$((ERRORS + 1))
 fi
 
-echo "Skills: $(echo "$ACTUAL_SKILLS" | wc -w | tr -d ' ')/20 | Playbooks: $PB_COUNT/7 | Principles: $PR_COUNT/15 | Contexts: $CT_COUNT/8 | Stale refs: $STALE_STATUS | Errors: $ERRORS"
+echo "Skills: $(echo "$ACTUAL_SKILLS" | wc -w | tr -d ' ')/21 | Playbooks: $PB_COUNT/7 | Principles: $PR_COUNT/15 | Contexts: $CT_COUNT/8 | Stale refs: $STALE_STATUS | Errors: $ERRORS"
 [ "$ERRORS" -eq 0 ]
 ```
 
@@ -207,14 +207,14 @@ Run these checks for every coding assistant configured in `develop-config.md`:
      - `high_effort_model`, `medium_effort_model`, `low_effort_model`: each present and non-empty (`inherit` or a non-empty assistant-accepted model value; `high_effort_model` may also be a comma-separated list). *(If missing and legacy keys `code_delegate_model`, `review_model`, `research_model`, `interrogate_models`, `arena_models`, or `arena_judge_model` are present, or if `inherit-parent` or `auto` is used as a model value, mark **WARN** that legacy keys remain supported via fallback and suggest migrating to the current schema in `AGENTS.md`.)*
      - Optional `arena_cross_judge`: if present, must be `true` or `false`.
      - `default_contexts`: `auto`, `none`, or comma-separated slugs that exist in `skills/context/SKILL.md`.
-2. **All 20 skills present and resolvable at the installed destination:**
+2. **All 21 skills present and resolvable at the installed destination:**
    - **If `install_method` is `skills-json` (Antigravity):**
      - Verify `~/.gemini/config/skills.json` (user-global) or `<target>/.agents/skills.json` (project-local) parses as valid JSON and has an entry in `entries` whose `path` resolves to `<repo_path>/skills`.
      - On Windows, verify `path` uses an explicit forward-slash absolute path (not `~/`), and verify no ignored NTFS junctions were left behind under `~/.gemini/config/skills/` (or `<target>/.agents/skills/`).
-     - Confirm all 20 skill directories, `<path>/develop/worker.md`, `<path>/develop/references/config-and-subagents.md`, `<path>/audit-comments/references/comment-auditor.md`, all 7 playbooks, all 15 principles, and all 8 context guides under `<path>/context/references/` exist and are readable at the registered `path`.
+     - Confirm all 21 skill directories, `<path>/develop/worker.md`, `<path>/develop/references/config-and-subagents.md`, `<path>/audit-comments/references/comment-auditor.md`, all 7 playbooks, all 15 principles, and all 8 context guides under `<path>/context/references/` exist and are readable at the registered `path`.
    - **If `install_method` is `symlink`, `junction`, or `copy`:**
      - For the configured assistant's destination skills directory (for example `~/.copilot/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.gemini/config/skills/` for static copies, or the project-local equivalent):
-       - Confirm all 20 skill directories exist and `<dest>/<skill>/SKILL.md` is readable.
+       - Confirm all 21 skill directories exist and `<dest>/<skill>/SKILL.md` is readable.
        - Confirm `<dest>/develop/worker.md`, `<dest>/develop/references/config-and-subagents.md`, `<dest>/audit-comments/references/comment-auditor.md`, all 7 playbooks, all 15 principles, and all 8 context guides under `<dest>/context/references/` are readable through the installed link.
        - If `install_method` is `symlink` or `junction`, verify every skill entry is actually a link pointing inside `repo_path` (not a broken link or stale orphaned directory).
 3. **Claude Code rule link and optional custom agent wrappers (when configured):**
@@ -229,8 +229,8 @@ Run these checks for every coding assistant configured in `develop-config.md`:
 Run these behavioral smoke checks inside the installed coding assistant (open a **new chat session** first if skills were just linked so the catalog reloads):
 
 1. **Catalog discovery check:**
-   - Confirm the assistant lists `develop`, `context`, and the 18 sibling skills in its active skill catalog or `/` menu. *(Note: 19 of the 20 skills set `disable-model-invocation: true`, so in assistants like Antigravity only `context` appears in the model's auto-discovery `<skills>` list while all 20 are exposed as manual `/` slash commands.)*
-   - *Pass criterion:* All 20 skill names are discoverable without naming errors.
+   - Confirm the assistant lists `develop`, `context`, and the 19 sibling skills in its active skill catalog or `/` menu. *(Note: 20 of the 21 skills set `disable-model-invocation: true`, so in assistants like Antigravity only `context` appears in the model's auto-discovery `<skills>` list while all 21 are exposed as manual `/` slash commands.)*
+   - *Pass criterion:* All 21 skill names are discoverable without naming errors.
 2. **Config resolution check:**
    - Read the active `develop-config.md` files following the base + overlay chain and print the resolved values for `harness`, `delegation_policy`, `parallel_subagents`, `high_effort_model`, `medium_effort_model`, `low_effort_model`, and `default_contexts` (plus `arena_cross_judge` or any active legacy fallback keys).
    - *Pass criterion:* Resolved values match what the user chose during installation.
@@ -241,8 +241,8 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
      - Read one principle file (`references/principles/prove-it-works.md`) and cite one concrete rule from it
    - *Pass criterion:* All four files resolve cleanly through the installed path and the agent makes zero file edits.
 4. **Cross-skill wiring check:**
-   - Verify sibling references resolve from the installed skills directory (all 15 chains):
-     - `develop` to `context`, `references/config-and-subagents.md`, `architect`, `arena`, `audit-comments`, `interrogate`, `blast-radius`, `unslop`, `technical-writing`, `create-verification-skill`, `correct`, `reflect`, `tdd`, `how`, `why`
+   - Verify sibling references resolve from the installed skills directory (all 16 chains):
+     - `develop` to `context`, `references/config-and-subagents.md`, `architect`, `arena`, `audit-comments`, `interrogate`, `blast-radius`, `unslop`, `technical-writing`, `diagram`, `create-verification-skill`, `correct`, `reflect`, `tdd`, `how`, `why`
      - `context` to all 8 reference guides (`ecosystems/fiji-ecosystem.md`, `ecosystems/fiji-ecosystem/scijava.md`, `ecosystems/fiji-ecosystem/imagej.md`, `ecosystems/fiji-ecosystem/fiji.md`, `ecosystems/tme-quant.md`, `ecosystems/qupath.md`, `languages/java.md`, `languages/python.md`), `create-context-guide`, and `develop/references/config-and-subagents.md`
      - `create-context-guide` to `context`, `unslop`, and `develop/references/config-and-subagents.md`
      - `architect` to `arena` and `develop/references/config-and-subagents.md`
@@ -254,6 +254,7 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
      - `how` to `develop/references/config-and-subagents.md`
      - `teach` to `how`, `why`, `unslop`, and `develop/references/config-and-subagents.md`
      - `technical-writing` to `unslop`
+     - `diagram` to `unslop`, `reflect`, and `develop/references/principles/prove-it-works.md`
      - `create-verification-skill` to `maintain-verification-skill` and `references/feature-map-example/`
      - `maintain-verification-skill` to `create-verification-skill` and `develop/references/config-and-subagents.md`
      - `reflect` to `correct` and `develop/references/config-and-subagents.md`
@@ -296,16 +297,16 @@ Present results in a concise table before declaring installation or validation c
 
 | Suite | Check | Status | Evidence / Notes |
 |---|---|---|---|
-| 1. Repo | 20 skills and frontmatter | PASS / FAIL | Example: `20/20 skills valid` |
+| 1. Repo | 21 skills and frontmatter | PASS / FAIL | Example: `21/21 skills valid` |
 | 1. Repo | Playbooks (7), Principles (15), Contexts (8), Support files | PASS / FAIL | Example: `7/7, 15/15, 8/8, support OK` |
 | 1. Repo | Zero stale upstream or retired references | PASS / FAIL | Example: `0 hits` |
-| 1. Repo | Developer aides parity and 2-page PDF | PASS / FAIL | `scripts/build-handouts.py --check` (`20/20`, valid SVG, 2 pages) |
+| 1. Repo | Developer aides parity and 2-page PDF | PASS / FAIL | `scripts/build-handouts.py --check` (`21/21`, valid SVG, 2 pages) |
 | 2. Install | `develop-config.md` valid and resolved | PASS / WARN / FAIL | path, `harness`, policy, `parallel_subagents`, effort-tier models, contexts |
-| 2. Install | 20 skill links intact and immutable | PASS / FAIL | destination path, link count, clean `git status` |
+| 2. Install | 21 skill links intact and immutable | PASS / FAIL | destination path, link count, clean `git status` |
 | 2. Install | Claude Code rule link (if applicable) | PASS / WARN / SKIP | Example: Claude rules symlink verified |
 | 3. Live | Assistant catalog discovery | PASS / WARN | note if a fresh chat or reload is needed |
 | 3. Live | Router, playbook, config, and principle dry run | PASS / FAIL | files read through installed path |
-| 3. Live | Cross-skill and context guide wiring | PASS / FAIL | all 15 dependency chains verified |
+| 3. Live | Cross-skill and context guide wiring | PASS / FAIL | all 16 dependency chains verified |
 | 3. Live | Subagent and configured-model verification | PASS / WARN / FAIL / SKIP | every distinct configured model tested and confirmed output |
 | 3. Live | Context auto-load routing matrix | PASS / WARN / FAIL | every row matches its Expected column |
 
