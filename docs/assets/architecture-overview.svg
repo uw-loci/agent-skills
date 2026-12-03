@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">Get started with /context and /develop</title>
-  <desc id="diagram-desc">Install the skills, then use automatic /context to find repository and language guidance. When you start work, /develop routes the task to a matching playbook and relevant shared principles, then checks results against your goal and constraints.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1008" width="900" height="1008" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Get started with /context, /develop, and verification skills</title>
+  <desc id="diagram-desc">Install the skills, then use automatic /context to find repository and language guidance. When you start work, /develop routes the task to a matching playbook and relevant shared principles, then checks results against your goal and constraints. Optionally, run /create-verification-skill once per repository and /maintain-verification-skill as code changes to build and maintain a project verify-&lt;app&gt; skill that /develop uses for real proof.</desc>
   <defs>
     <style>
       .sans { font-family: "Liberation Sans", "Helvetica Neue", Arial, "Segoe UI", sans-serif; }
-      .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace; }
+      .mono { font-family: "Cascadia Mono", "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
       .kicker { font-size: 12px; font-weight: 700; }
+      .kicker-note { font-size: 12px; font-weight: 400; }
       .title { font-size: 18px; font-weight: 700; }
+      .cmd-sm { font-size: 12px; font-weight: 700; }
       .body { font-size: 15px; }
       .small { font-size: 14px; }
     </style>
@@ -83,5 +85,40 @@
     <line x1="260" y1="612" x2="317" y2="612" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
     <line x1="570" y1="485" x2="627" y2="510" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
     <line x1="570" y1="612" x2="627" y2="560" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+  </g>
+
+  <line x1="22" y1="701" x2="878" y2="701" stroke="#D7E0E5" stroke-width="1.2"/>
+  <text x="22" y="730" class="sans kicker" fill="#18384A">DEFINE TRUST <tspan class="kicker-note" fill="#526472">(OPTIONAL, RECOMMENDED)</tspan></text>
+
+  <g id="verify-route">
+    <rect x="22" y="754" width="238" height="106" rx="8" fill="#EAF2F6" stroke="#87A6B5" stroke-width="1.4"/>
+    <text x="38" y="786" class="mono cmd-sm" fill="#18384A">/create-verification-skill</text>
+    <text x="38" y="816" class="sans small" fill="#405565">Run once in a project repo to</text>
+    <text x="38" y="838" class="sans small" fill="#405565">build and prove real checks.</text>
+
+    <rect x="22" y="880" width="238" height="106" rx="8" fill="#FFF2E8" stroke="#E2A37F" stroke-width="1.4"/>
+    <text x="38" y="912" class="mono cmd-sm" fill="#783B2C">/maintain-verification-skill</text>
+    <text x="38" y="942" class="sans small" fill="#66483F">Re-run as code changes to fix</text>
+    <text x="38" y="964" class="sans small" fill="#66483F">drift and catch regressions.</text>
+
+    <rect x="332" y="754" width="238" height="232" rx="9" fill="#18384A"/>
+    <text x="352" y="789" class="sans title mono" fill="#FFFFFF">verify-&lt;app&gt;</text>
+    <text x="352" y="829" class="sans small" fill="#FFFFFF">Checked into that repository</text>
+    <text x="352" y="851" class="sans small" fill="#FFFFFF">and linked in its AGENTS.md.</text>
+    <text x="352" y="895" class="sans small" fill="#D8E4E9">Captures how to launch, check,</text>
+    <text x="352" y="917" class="sans small" fill="#D8E4E9">and drive the real software.</text>
+    <text x="352" y="960" class="sans small" fill="#D8E4E9">Maintains a live feature map.</text>
+
+    <rect x="642" y="754" width="236" height="232" rx="8" fill="#E9F5F1" stroke="#6DAD9C" stroke-width="1.4"/>
+    <text x="662" y="789" class="sans title" fill="#155A50">Trusted proof</text>
+    <text x="662" y="829" class="sans small" fill="#23473F">/develop runs it automatically</text>
+    <text x="662" y="851" class="sans small" fill="#23473F">when verifying your changes.</text>
+    <text x="662" y="895" class="sans small" fill="#23473F">Proves real behavior instead</text>
+    <text x="662" y="917" class="sans small" fill="#23473F">of trusting "it compiles."</text>
+    <text x="662" y="960" class="sans small" fill="#23473F">Catches drift and regressions.</text>
+
+    <line x1="260" y1="807" x2="317" y2="835" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+    <line x1="260" y1="933" x2="317" y2="905" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+    <line x1="570" y1="870" x2="627" y2="870" stroke="#405565" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
   </g>
 </svg>

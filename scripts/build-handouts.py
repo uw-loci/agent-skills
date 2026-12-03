@@ -101,28 +101,46 @@ def find_stale_references() -> list[str]:
     return hits
 
 
-def parse_tables_by_heading(md_text: str) -> dict[str, list[list[str]]]:
-    """Map each H2 or H3 heading to the data rows of its Markdown table."""
-    tables: dict[str, list[list[str]]] = {}
+def parse_quick_reference(md_text: str) -> tuple[list[list[str]], dict[str, list[list[str]]]]:
+    """Split command tables into Page 1 rows (before ``## Other commands``) and Page 2 groups."""
+    page1_rows: list[list[str]] = []
+    page2_groups: dict[str, list[list[str]]] = {}
+    section = "page1"
     heading = ""
     raw_lines: list[str] = []
 
     def flush() -> None:
-        if heading and len(raw_lines) >= 3:
-            tables[heading] = [
-                [c.strip() for c in ln.strip("|").split("|")] for ln in raw_lines[2:]
-            ]
+        if not heading or len(raw_lines) < 3:
+            return
+        rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in raw_lines[2:]]
+        if section == "page1":
+            page1_rows.extend(rows)
+        elif section == "page2":
+            page2_groups[heading] = rows
 
     for line in md_text.splitlines():
-        m = re.match(r"^#{2,3}\s+(.+?)\s*$", line)
-        if m:
+        h2 = re.match(r"^##\s+(.+?)\s*$", line)
+        if h2:
             flush()
-            heading = m.group(1)
+            heading = h2.group(1)
             raw_lines = []
-        elif line.strip().startswith("|"):
+            if heading.startswith("Other commands"):
+                section = "page2"
+            elif heading.startswith("Settings"):
+                section = "settings"
+            elif section != "page1":
+                section = "other"
+            continue
+        h3 = re.match(r"^###\s+(.+?)\s*$", line)
+        if h3:
+            flush()
+            heading = h3.group(1)
+            raw_lines = []
+            continue
+        if line.strip().startswith("|"):
             raw_lines.append(line.strip())
     flush()
-    return tables
+    return page1_rows, page2_groups
 
 
 def strip_code(text: str) -> str:
@@ -134,12 +152,17 @@ def format_inline(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
 
 
-def validate_svg(path: Path) -> str:
+def validate_svg(path: Path) -> tuple[str, str]:
     svg_text = read_text(path)
     root = ET.fromstring(svg_text)
-    if not root.tag.endswith("svg"):
+    if root.tag.rsplit("}", 1)[-1] != "svg":
         raise ValueError(f"Expected <svg> root in {path}")
-    return svg_text
+    visible_chunks = [
+        "".join(el.itertext())
+        for el in root.iter()
+        if el.tag.rsplit("}", 1)[-1] == "text"
+    ]
+    return svg_text, "\n".join(visible_chunks)
 
 
 def validate_links(ignore: set[Path] | None = None) -> list[str]:
@@ -190,25 +213,23 @@ def inspect_pdf(path: Path) -> tuple[int, str | None]:
 def load_and_validate(check_pdf: bool) -> dict:
     skills = load_skill_catalog()
     quick_ref_text = read_text(QUICK_REF_MD)
-    svg_text = validate_svg(OVERVIEW_SVG)
+    svg_text, svg_visible_text = validate_svg(OVERVIEW_SVG)
     template_text = read_text(TEMPLATE_HTML)
     version = json.loads(read_text(PLUGIN_JSON)).get("version", "")
 
-    tables = parse_tables_by_heading(quick_ref_text)
-    everyday_key = next((k for k in tables if k.startswith("Start here")), None)
-    if not everyday_key:
-        raise ValueError("Missing '## Start here' table in docs/quick-reference.md")
-    everyday_rows = tables[everyday_key]
-    group_tables = {
-        k: v for k, v in tables.items() if k != everyday_key and not k.startswith("Settings")
-    }
+    page1_rows, group_tables = parse_quick_reference(quick_ref_text)
+    if not page1_rows:
+        raise ValueError("Missing Page 1 command tables before '## Other commands' in docs/quick-reference.md")
+    if not group_tables:
+        raise ValueError("Missing '## Other commands' tables in docs/quick-reference.md")
 
-    doc_cmds: list[str] = []
-    for row in everyday_rows:
-        doc_cmds.append(strip_code(row[0]).lstrip("/"))
-    for rows in group_tables.values():
-        for row in rows:
-            doc_cmds.append(strip_code(row[0]).lstrip("/"))
+    page1_cmds = [strip_code(row[0]).lstrip("/") for row in page1_rows]
+    page2_cmds = [
+        strip_code(row[0]).lstrip("/")
+        for rows in group_tables.values()
+        for row in rows
+    ]
+    doc_cmds = page1_cmds + page2_cmds
 
     live_names = [s["name"] for s in skills]
     if len(doc_cmds) != len(set(doc_cmds)):
@@ -217,6 +238,17 @@ def load_and_validate(check_pdf: bool) -> dict:
     extra = sorted(set(doc_cmds) - set(live_names))
     if missing or extra:
         raise ValueError(f"Skill mismatch vs docs/quick-reference.md (missing={missing}, extra={extra})")
+
+    svg_cmds = sorted(
+        name
+        for name in live_names
+        if re.search(rf"(?<![\w-])/{re.escape(name)}(?![\w-])", svg_visible_text)
+    )
+    if svg_cmds != sorted(page1_cmds):
+        raise ValueError(
+            "Page 1 SVG commands must match docs/quick-reference.md sections before "
+            f"'## Other commands' (svg={svg_cmds}, quick_ref={sorted(page1_cmds)})"
+        )
 
     broken = validate_links(ignore=set() if check_pdf else {PDF_OUT})
     if broken:
@@ -240,7 +272,6 @@ def load_and_validate(check_pdf: bool) -> dict:
 
     return {
         "skills": skills,
-        "everyday_rows": everyday_rows,
         "group_tables": group_tables,
         "svg": svg_text,
         "template": template_text,

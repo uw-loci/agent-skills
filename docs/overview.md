@@ -12,7 +12,8 @@ This repository is a folder of plain Markdown checklists ("skills") that add `/`
    /develop Fix the crash when the input CSV has empty rows.
    Done check: pytest passes with a new empty-row regression test.
    ```
-3. **Update or tune later.** Run `git pull` inside your clone to pick up updates cleanly. Edit `~/.agents/develop-config.md` (or run `/context configure`) to change models, delegation, or active repo guides without touching `skills/`.
+3. **Define trust per repository (optional, recommended).** Open a project repository and run `/create-verification-skill` once to create and prove a project-local `verify-<app>` skill that `/develop` runs automatically. Keep it accurate with `/maintain-verification-skill`.
+4. **Update or tune later.** Run `git pull` inside your clone to pick up updates cleanly. Edit `~/.agents/develop-config.md` (or run `/context configure`) to change models, delegation, or active repo guides without touching `skills/`.
 
 ## Under the hood
 

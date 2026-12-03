@@ -108,7 +108,7 @@ For user-global Claude Code installs, link or copy `~/.agents/develop-config.md`
 
 Run the checks in [validation.md](validation.md). Report the full PASS, WARN, and FAIL results. Start a new chat or reload the IDE so the assistant discovers the installed skills.
 
-Point the user to the [system overview](overview.md), [command reference](quick-reference.md), and [printable handout](handouts/agent-skills-handout.pdf).
+Point the user to the [system overview](overview.md), [command reference](quick-reference.md), and [printable handout](handouts/agent-skills-handout.pdf). Also mention that in any project repository where they want automated end-to-end proof, they can run `/create-verification-skill` once and keep it current with `/maintain-verification-skill`.
 
 ## Update or change settings
 

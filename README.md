@@ -10,7 +10,7 @@ Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Q
 
 - **What is a skill?** A skill is a folder containing a Markdown file (`SKILL.md`) with a short YAML header (`name` and `description`) followed by instructions for your AI coding assistant. Installing this repository registers those folders so typing `/` in chat runs a repeatable workflow instead of retyping long prompts.
 - **How does this repository interact with my assistant?** There is no runtime binary or background service. Installation links this local git clone into your assistant's skill directory, and your personal preferences live outside the repo in `~/.agents/develop-config.md`. Nineteen of the 20 skills run only when you type `/<command>`. Only `/context` activates automatically when you open a matching UW-LOCI repository.
-- **Where should I start on day one?** Start with `/develop` (state your goal and how to verify it worked, or run `/develop` alone and answer its questions) and `/how` (to explore unfamiliar code). Ignore the other 18 commands until you need them.
+- **Where should I start on day one?** Start with `/develop` (state your goal and how to verify it worked, or run `/develop` alone and answer its questions) and `/how` (to explore unfamiliar code). In any project repository where you want repeatable end-to-end proof, run `/create-verification-skill` once. Ignore the remaining commands until you need them.
 - **Where can I read more about customizing my assistant?** See the open standard at [agentskills.io](https://agentskills.io) and official guides for [VS Code / GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Claude Code](https://code.claude.com/docs/en/skills), and [Cursor](https://cursor.com/docs/skills) (plus Antigravity paths in [docs/harness.md](docs/harness.md)).
 
 ## Quick start (agent-assisted installation)
@@ -32,6 +32,10 @@ Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Q
 5. Open a **new chat session** (or reload your IDE window) so your assistant loads the linked skills.
 
 > **Updating, tuning, or uninstalling:** Run `git pull` inside your clone, then re-run [docs/validation.md](docs/validation.md). Edit `~/.agents/develop-config.md` (or run `/context configure`) at any time to adjust models, delegation, or repo guides. See [docs/installing.md](docs/installing.md) for removal steps.
+
+### Optional per-repository setup (recommended)
+
+After installing these skills, open any project repository where you want repeatable end-to-end proof and run `/create-verification-skill`. It generates and proves a project-local `verify-<app>` skill with a feature map, then links that skill from the repository's `AGENTS.md` back to this kit. Future `/develop` sessions then launch and verify your real software automatically. Run `/maintain-verification-skill` as the project changes to fix drift and catch regressions.
 
 ## Start with these commands
 

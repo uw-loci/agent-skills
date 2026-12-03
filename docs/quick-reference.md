@@ -13,6 +13,15 @@ Each command's menu description says what it needs. Run a command alone if you a
 | `/develop` | Plan or carry out a bug fix, feature, refactor, investigation, prototype, or PR |
 | `/context` | Load matching repo maps and language guides automatically, or change them with `/context configure` |
 
+## Define trust (optional, recommended)
+
+Run these inside a target project repository so `/develop` can launch, drive, and verify your real software.
+
+| Command | Use when |
+|---|---|
+| `/create-verification-skill` | Create and prove a repo-specific `verify-<app>` skill once per repository |
+| `/maintain-verification-skill` | Audit and update a repo's `verify-<app>` skill and feature map when the code changes |
+
 ## Other commands
 
 ### Understand the code
@@ -40,7 +49,6 @@ Each command's menu description says what it needs. Run a command alone if you a
 | `/blast-radius` | Check what else a change could break |
 | `/interrogate` | Review a diff and keep findings backed by run evidence |
 | `/audit-comments` | Find stale comments and risky lint or type suppressions |
-| `/maintain-verification-skill` | Update a repo's verify-* skill when the code changes |
 
 ### Write and edit
 
@@ -53,7 +61,6 @@ Each command's menu description says what it needs. Run a command alone if you a
 
 | Command | Use when |
 |---|---|
-| `/create-verification-skill` | Create and prove a repo-specific end-to-end check |
 | `/create-context-guide` | Add a repo map or language guide for your team |
 | `/correct` | Add a lasting check for a repeat agent mistake |
 | `/reflect` | Review this chat session for lessons and suggest skill edits |

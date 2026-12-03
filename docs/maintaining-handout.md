@@ -7,10 +7,12 @@ Use this guide when you change or rebuild `docs/handouts/agent-skills-handout.pd
 The PDF is generated. Do not edit it by hand. Its inputs are:
 
 - Skill names and invocation modes from `skills/*/SKILL.md` frontmatter.
-- Command descriptions and groups in [quick-reference.md](quick-reference.md).
-- The overview diagram in [assets/architecture-overview.svg](assets/architecture-overview.svg).
+- Page 1 overview diagram in [assets/architecture-overview.svg](assets/architecture-overview.svg), embedded directly on Page 1.
+- Command descriptions and groups in [quick-reference.md](quick-reference.md). Sections before `## Other commands` list the Page 1 commands shown in the SVG. Tables under `## Other commands` render on Page 2.
 - The print layout in [the HTML template](../scripts/handout-template.html).
 - The version in `plugin.json`.
+
+Keep Page 1 and Page 2 disjoint. When you move a command between Page 1 and Page 2, update both [assets/architecture-overview.svg](assets/architecture-overview.svg) and [quick-reference.md](quick-reference.md).
 
 ## Build and check
 
@@ -26,6 +28,6 @@ Use `python scripts/build-handouts.py` when Python is available directly. Check 
 uv run --no-project python scripts/build-handouts.py --check
 ```
 
-The check verifies command parity, SVG structure, document links, stale references, the PDF page count, and the source fingerprint. Run Suite 1 in [validation.md](validation.md) before shipping repository changes.
+The check verifies command parity across all skills, exact parity between the Page 1 SVG commands and the sections before `## Other commands` in [quick-reference.md](quick-reference.md), SVG structure, document links, stale references, the PDF page count, and the source fingerprint. Run Suite 1 in [validation.md](validation.md) before shipping repository changes.
 
 CI runs the check on pushes and pull requests. It rebuilds the PDF on `main` or when manually dispatched.
