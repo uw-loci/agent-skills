@@ -242,7 +242,7 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
    - *Pass criterion:* All four files resolve cleanly through the installed path and the agent makes zero file edits.
 4. **Cross-skill wiring check:**
    - Verify sibling references resolve from the installed skills directory (all 15 chains):
-     - `develop` to `context`, `references/config-and-subagents.md`, `architect`, `arena`, `audit-comments`, `interrogate`, `blast-radius`, `unslop`, `technical-writing`, `create-verification-skill`, `correct`, `tdd`, `how`, `why`
+     - `develop` to `context`, `references/config-and-subagents.md`, `architect`, `arena`, `audit-comments`, `interrogate`, `blast-radius`, `unslop`, `technical-writing`, `create-verification-skill`, `correct`, `reflect`, `tdd`, `how`, `why`
      - `context` to all 8 reference guides (`ecosystems/fiji-ecosystem.md`, `ecosystems/fiji-ecosystem/scijava.md`, `ecosystems/fiji-ecosystem/imagej.md`, `ecosystems/fiji-ecosystem/fiji.md`, `ecosystems/tme-quant.md`, `ecosystems/qupath.md`, `languages/java.md`, `languages/python.md`), `create-context-guide`, and `develop/references/config-and-subagents.md`
      - `create-context-guide` to `context`, `unslop`, and `develop/references/config-and-subagents.md`
      - `architect` to `arena` and `develop/references/config-and-subagents.md`

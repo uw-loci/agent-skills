@@ -29,7 +29,7 @@ The Principles section below grounds engineering choices. In your reply, name ea
 - Prose (replies included): read and apply [unslop](../unslop/SKILL.md). For docs, RFCs, READMEs, PR descriptions, and commit messages, read and apply [technical-writing](../technical-writing/SKILL.md).
 - Before commit and review: self-review the diff to cut filler, dead code, and common AI writing patterns, then run [audit-comments](../audit-comments/SKILL.md).
 - Verification: prefer the project's `verify-*` skill when present (or offer to create one with [create-verification-skill](../create-verification-skill/SKILL.md)). Otherwise drive the real app, CLI, API, or library directly. Never treat "it compiles" as proof.
-- Recurring agent mistakes: use [correct](../correct/SKILL.md) to encode the constraint in architecture, types, lint, or tests rather than adding more prompt prose.
+- Recurring agent mistakes: use [correct](../correct/SKILL.md) to encode repository constraints in architecture, types, lint, or tests rather than adding more prompt prose. When the user repeatedly steers a skill's workflow or a draft skill falls short, suggest running [reflect](../reflect/SKILL.md) after the task finishes rather than editing skills automatically.
 
 ## Principles
 
