@@ -252,7 +252,7 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
      - `interrogate` to `in-your-own-words`, `develop/references/config-and-subagents.md`, and `develop/references/principles/`
      - `tdd` to `develop/references/principles/test-behavior-not-implementation.md` and `develop/references/principles/verify-against-ground-truth.md`
      - `how` to `develop/references/config-and-subagents.md`
-     - `teach` to `how`, `why`, `unslop`, and `develop/references/config-and-subagents.md`
+     - `teach` to `how`, `why`, `diagram`, `unslop`, and `develop/references/config-and-subagents.md`
      - `technical-writing` to `unslop`
      - `diagram` to `unslop`, `reflect`, and `develop/references/principles/prove-it-works.md`
      - `create-verification-skill` to `maintain-verification-skill` and `references/feature-map-example/`

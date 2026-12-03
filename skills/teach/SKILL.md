@@ -28,7 +28,7 @@ Teach sits on top of [how](../how/SKILL.md) and [why](../why/SKILL.md). Orient y
 5. **Show, and build diagrams incrementally.**
    - Open the diff, code, or debugger output when showing the real artifact lands faster than prose.
    - For anything with three or more moving parts, draw a short series of diagrams where each redraws the last and adds one piece, rather than dumping one giant all-at-once diagram at the end.
-   - Use Mermaid for flows and relationships where labels carry the meaning. For spatial ideas (geometry, layout, overlap, before-and-after state), use an image-generation tool if available (marker-on-whiteboard style with short labels) or a clean ASCII or Mermaid sketch. A single simple point needs no figure.
+   - Read and apply [diagram](../diagram/SKILL.md) whenever drawing a figure so format choice, density, reading flow, colorblind safety, and visual checks follow one source of truth.
 
 ## Style
 
