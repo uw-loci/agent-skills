@@ -13,7 +13,7 @@
    - When `delegation_policy` is `single-agent`, or `adaptive` for a small, localized change, implement directly and perform a strict independent diff review before verifying.
    - When the implementation admits genuinely competing architectural shapes and the stakes warrant it, use **arena** so multiple candidates test the tradeoffs. Under `single-agent`, ask the user first and note the parallel token cost before launching **arena**.
    - Port improvements across all affected callers and verify each.
-5. **Verify on the real target.** Exercise the feature on the real app, CLI, API, or test suite (read [Prove It Works](../references/principles/prove-it-works.md)). "It compiles" or an inconclusive run is not a pass.
+5. **Verify on the real target.** Exercise the feature on the real app, CLI, API, or test suite (read [Prove It Works](../references/principles/prove-it-works.md)). "It compiles" or an inconclusive run is not a pass. For scientific algorithms or numerical routines, validate outputs against an external reference or obtain domain-expert sign-off before declaring correctness (read [Verify Against Ground Truth](../references/principles/verify-against-ground-truth.md)).
 6. **Clean and sequence commits.** Self-review for dead code and filler, run **audit-comments**, and organize into small, verifiable commits (read [Sequence Verifiable Units](../references/principles/sequence-verifiable-units.md)).
 7. If the design or risk is contested, run **interrogate** before shipping (under `single-agent`, offer **interrogate** and ask first rather than launching parallel reviewers silently).
 8. Run [Opening a PR](opening-a-pr.md) when a PR is requested.

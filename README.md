@@ -1,6 +1,6 @@
 # uw-loci/agent-skills
 
-A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **20 skills** centered on `/develop`, **7 playbooks**, **14 engineering principles**, and **5 UW-LOCI context guides**.
+A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **20 skills** centered on `/develop`, **7 playbooks**, **15 engineering principles**, and **5 UW-LOCI context guides**.
 
 [![How uw-loci/agent-skills fits together](docs/assets/architecture-overview.svg)](docs/overview.md)
 
@@ -47,7 +47,7 @@ Five commands cover most daily work:
 
 | Command | Use when |
 |---|---|
-| `/develop` | Bugs, features, refactors, plans, prototypes, or PRs (routes 7 playbooks and 14 principles) |
+| `/develop` | Bugs, features, refactors, plans, prototypes, or PRs (routes 7 playbooks and 15 principles) |
 | `/how` | Trace how a subsystem works or where new code belongs |
 | `/tdd` | Write a failing test first, confirm it fails, then implement the fix |
 | `/interrogate` | Adversarial review of your diff or design where only run-proven findings survive |
