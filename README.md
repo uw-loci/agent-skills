@@ -1,6 +1,6 @@
 # uw-loci/agent-skills
 
-A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **21 skills** centered on `/develop`, **7 playbooks**, **15 engineering principles**, and **5 UW-LOCI context guides**.
+A shared folder of plain Markdown workflows ("skills") that add `/` commands to **Antigravity**, **VS Code / GitHub Copilot**, **Claude Code**, **Cursor**, and other [Agent Skills](https://agentskills.io)-compatible coding assistants. Derived from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (via [`backnotprop/pstack`](https://github.com/backnotprop/pstack)), this repository ships **21 skills** centered on `/develop`, **7 playbooks**, **15 engineering principles**, and **8 UW-LOCI context guides**.
 
 [![How uw-loci/agent-skills fits together](docs/assets/architecture-overview.svg)](docs/overview.md)
 
@@ -55,7 +55,7 @@ Five commands cover most daily work:
 | `/how` | Trace how a subsystem works or where new code belongs |
 | `/tdd` | Write a failing test first, confirm it fails, then implement the fix |
 | `/interrogate` | Adversarial review of your diff or design where only run-proven findings survive |
-| `/context` | Auto-loads matching UW-LOCI repo maps (`fiji-ecosystem`, `tme-quant`, `qupath`) and `java` or `python` guides; run `/context configure` to change defaults |
+| `/context` | Auto-loads matching UW-LOCI repo maps (`fiji-ecosystem` with `scijava`, `imagej`, and `fiji` tiers, `tme-quant`, `qupath`) and `java` or `python` guides; run `/context configure` to change defaults |
 
 See **[docs/quick-reference.md](docs/quick-reference.md)** for all 21 commands, defaults, and configuration settings.
 
