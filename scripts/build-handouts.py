@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate developer aides and build the 2-page printable PDF handout.
+"""Validate repository integrity and build the 2-page printable PDF handout.
 
 Single source of truth:
   - skills/*/SKILL.md (YAML frontmatter: live catalog and auto-trigger flags)
+  - skills/develop/SKILL.md and skills/context/SKILL.md (registered playbooks, principles, and guides)
   - docs/quick-reference.md (command descriptions and groupings)
   - docs/assets/architecture-overview.svg (overview diagram)
   - scripts/handout-template.html (print layout)
-  - plugin.json (version metadata)
 """
 
 from __future__ import annotations
@@ -31,7 +31,34 @@ QUICK_REF_MD = REPO_ROOT / "docs" / "quick-reference.md"
 OVERVIEW_SVG = REPO_ROOT / "docs" / "assets" / "architecture-overview.svg"
 TEMPLATE_HTML = REPO_ROOT / "scripts" / "handout-template.html"
 PDF_OUT = REPO_ROOT / "docs" / "handouts" / "agent-skills-handout.pdf"
-PLUGIN_JSON = REPO_ROOT / "plugin.json"
+DEVELOP_SKILL_MD = SKILLS_DIR / "develop" / "SKILL.md"
+CONTEXT_SKILL_MD = SKILLS_DIR / "context" / "SKILL.md"
+PLAYBOOKS_DIR = SKILLS_DIR / "develop" / "playbooks"
+PRINCIPLES_DIR = SKILLS_DIR / "develop" / "references" / "principles"
+CONTEXT_REFS_DIR = SKILLS_DIR / "context" / "references"
+
+REQUIRED_SUPPORT_FILES = [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    ".github/workflows/ci.yml",
+    "docs/installing.md",
+    "docs/editing-skills.md",
+    "docs/maintaining-handout.md",
+    "docs/harness.md",
+    "docs/overview.md",
+    "docs/quick-reference.md",
+    "docs/assets/architecture-overview.svg",
+    "docs/validation.md",
+    "scripts/build-handouts.py",
+    "scripts/handout-template.html",
+    "skills/develop/worker.md",
+    "skills/develop/references/config-and-subagents.md",
+    "skills/audit-comments/references/comment-auditor.md",
+    "skills/create-verification-skill/references/feature-map-example/README.md",
+    "skills/create-verification-skill/references/feature-map-example/create-note.md",
+    "skills/create-verification-skill/references/feature-map-example/search.md",
+]
 
 LINK_CHECK_DOCS = [
     REPO_ROOT / "README.md",
@@ -62,6 +89,8 @@ def load_skill_catalog() -> list[dict]:
     skills: list[dict] = []
     for skill_dir in sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir()):
         skill_md = skill_dir / "SKILL.md"
+        if not skill_md.is_file() or skill_md.stat().st_size == 0:
+            raise ValueError(f"Missing or empty {skill_md}")
         lines = read_text(skill_md).splitlines()
         if len(lines) < 3 or lines[0].strip() != "---":
             raise ValueError(f"Missing YAML frontmatter in {skill_md}")
@@ -82,6 +111,8 @@ def load_skill_catalog() -> list[dict]:
 def find_stale_references() -> list[str]:
     targets = list(SKILLS_DIR.rglob("*.md")) + [
         REPO_ROOT / "AGENTS.md",
+        REPO_ROOT / "CLAUDE.md",
+        REPO_ROOT / "README.md",
         REPO_ROOT / "docs" / "installing.md",
         REPO_ROOT / "docs" / "editing-skills.md",
         REPO_ROOT / "docs" / "maintaining-handout.md",
@@ -183,9 +214,75 @@ def validate_links(ignore: set[Path] | None = None) -> list[str]:
     return broken
 
 
-def compute_fingerprint(skills: list[dict], quick_ref: str, svg: str, template: str, version: str) -> str:
+def validate_support_files() -> None:
+    missing = [
+        rel
+        for rel in REQUIRED_SUPPORT_FILES
+        if not (REPO_ROOT / rel).is_file() or (REPO_ROOT / rel).stat().st_size == 0
+    ]
+    if missing:
+        raise ValueError("Missing or empty required files:\n  " + "\n  ".join(missing))
+
+
+def validate_registered_assets() -> dict[str, int]:
+    """Verify non-empty playbooks, principles, and context guides match their router indexes."""
+    playbook_paths = sorted(PLAYBOOKS_DIR.glob("*.md"))
+    principle_paths = sorted(PRINCIPLES_DIR.glob("*.md"))
+    context_paths = sorted(CONTEXT_REFS_DIR.rglob("*.md"))
+
+    for label, paths in (
+        ("playbooks", playbook_paths),
+        ("principles", principle_paths),
+        ("context guides", context_paths),
+    ):
+        if not paths:
+            raise ValueError(f"No {label} found")
+        empty = [str(p.relative_to(REPO_ROOT)) for p in paths if p.stat().st_size == 0]
+        if empty:
+            raise ValueError(f"Empty {label}:\n  " + "\n  ".join(empty))
+
+    develop_text = read_text(DEVELOP_SKILL_MD)
+    disk_playbooks = {p.name for p in playbook_paths}
+    indexed_playbooks = set(re.findall(r"playbooks/([a-z0-9-]+\.md)", develop_text))
+    if disk_playbooks != indexed_playbooks:
+        raise ValueError(
+            "Playbook mismatch vs skills/develop/SKILL.md "
+            f"(unregistered={sorted(disk_playbooks - indexed_playbooks)}, "
+            f"missing={sorted(indexed_playbooks - disk_playbooks)})"
+        )
+
+    principles_sec = re.search(r"(?ms)^## Principles\s*\n(.*?)(?=^## |\Z)", develop_text)
+    if not principles_sec:
+        raise ValueError("Missing '## Principles' section in skills/develop/SKILL.md")
+    disk_principles = {p.name for p in principle_paths}
+    indexed_principles = set(re.findall(r"`([a-z0-9-]+\.md)`", principles_sec.group(1)))
+    if disk_principles != indexed_principles:
+        raise ValueError(
+            "Principle mismatch vs skills/develop/SKILL.md "
+            f"(unregistered={sorted(disk_principles - indexed_principles)}, "
+            f"missing={sorted(indexed_principles - disk_principles)})"
+        )
+
+    context_text = read_text(CONTEXT_SKILL_MD)
+    disk_contexts = {p.relative_to(CONTEXT_REFS_DIR).as_posix() for p in context_paths}
+    indexed_contexts = set(re.findall(r"\(references/([^)\s]+\.md)\)", context_text))
+    if disk_contexts != indexed_contexts:
+        raise ValueError(
+            "Context guide mismatch vs skills/context/SKILL.md "
+            f"(unregistered={sorted(disk_contexts - indexed_contexts)}, "
+            f"missing={sorted(indexed_contexts - disk_contexts)})"
+        )
+
+    return {
+        "playbooks": len(playbook_paths),
+        "principles": len(principle_paths),
+        "contexts": len(context_paths),
+    }
+
+
+def compute_fingerprint(skills: list[dict], quick_ref: str, svg: str, template: str) -> str:
     h = hashlib.sha256()
-    h.update(json.dumps({"skills": skills, "version": version}, sort_keys=True).encode("utf-8"))
+    h.update(json.dumps({"skills": skills}, sort_keys=True).encode("utf-8"))
     for chunk in (quick_ref, svg, template):
         h.update(chunk.replace("\r\n", "\n").encode("utf-8"))
     return h.hexdigest()[:12]
@@ -209,11 +306,12 @@ def inspect_pdf(path: Path) -> tuple[int, str | None]:
 
 
 def load_and_validate(check_pdf: bool) -> dict:
+    validate_support_files()
     skills = load_skill_catalog()
+    counts = validate_registered_assets()
     quick_ref_text = read_text(QUICK_REF_MD)
     svg_text, svg_visible_text = validate_svg(OVERVIEW_SVG)
     template_text = read_text(TEMPLATE_HTML)
-    version = json.loads(read_text(PLUGIN_JSON)).get("version", "")
 
     page1_rows, group_tables = parse_quick_reference(quick_ref_text)
     if not page1_rows:
@@ -255,7 +353,7 @@ def load_and_validate(check_pdf: bool) -> dict:
     if stale:
         raise ValueError("Stale upstream or retired references:\n  " + "\n  ".join(stale))
 
-    fingerprint = compute_fingerprint(skills, quick_ref_text, svg_text, template_text, version)
+    fingerprint = compute_fingerprint(skills, quick_ref_text, svg_text, template_text)
     if check_pdf:
         if not PDF_OUT.is_file():
             raise ValueError(f"Missing PDF: {PDF_OUT.relative_to(REPO_ROOT)}")
@@ -265,15 +363,15 @@ def load_and_validate(check_pdf: bool) -> dict:
         if pdf_rev != fingerprint:
             raise ValueError(
                 f"PDF handout is stale (expected rev {fingerprint}, found {pdf_rev}). "
-                "Run: python scripts/build-handouts.py"
+                "Run: uv run --no-project python scripts/build-handouts.py"
             )
 
     return {
         "skills": skills,
+        "counts": counts,
         "group_tables": group_tables,
         "svg": svg_text,
         "template": template_text,
-        "version": f"v{version}" if version else "",
         "fingerprint": fingerprint,
     }
 
@@ -298,7 +396,6 @@ def render_html(data: dict) -> str:
 
     replacements = {
         "{{FINGERPRINT}}": data["fingerprint"],
-        "{{VERSION}}": html.escape(data["version"]),
         "{{SVG}}": data["svg"],
         "{{OTHER_COMMAND_COUNT}}": str(other_command_count),
         "{{COMMAND_GROUPS}}": "".join(groups_html),
@@ -360,7 +457,12 @@ def main() -> int:
         data = load_and_validate(check_pdf=args.check)
         if args.check:
             n = len(data["skills"])
-            print(f"OK: skills={n}/{n} | svg=valid | links=ok | pdf=2 pages (rev {data['fingerprint']})")
+            c = data["counts"]
+            print(
+                f"OK: skills={n}/{n} | playbooks={c['playbooks']} | principles={c['principles']} | "
+                f"contexts={c['contexts']} | support=ok | svg=valid | links=ok | stale=0 | "
+                f"pdf=2 pages (rev {data['fingerprint']})"
+            )
             return 0
 
         rendered = render_html(data)

@@ -11,7 +11,7 @@ Use this guide when you intentionally change the skill sources in this repositor
 
 ## Make and verify a change
 
-Read the affected skill and its linked references first. When adding a command, give its folder and YAML `name` the same value and add a non-empty `description`. Update `docs/quick-reference.md` and the expected inventory in `docs/validation.md` when the command count or names change.
+Read the affected skill and its linked references first. When adding a command, give its folder and YAML `name` the same value and add a non-empty `description`. Update `docs/quick-reference.md` and the expected inventory in `docs/validation.md` when the command count or names change, and register any new playbook, principle, or context guide in `skills/develop/SKILL.md` or `skills/context/SKILL.md`.
 
 Use `/create-context-guide` when adding a repository map or language guide. Use `/technical-writing` and `/unslop` when changing user-facing prose.
 

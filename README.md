@@ -35,7 +35,7 @@ Read [How it works](docs/overview.md) for the conceptual map and disk layout, [Q
 
 ### Optional per-repository setup (recommended)
 
-After installing these skills, open any project repository where you want repeatable end-to-end proof and run `/create-verification-skill`. It generates and proves a project-local `verify-<app>` skill with a feature map, then links that skill from the repository's `AGENTS.md` back to this kit. Future `/develop` sessions then launch and verify your real software automatically. Run `/maintain-verification-skill` as the project changes to fix drift and catch regressions.
+After installing these skills, open any project repository where you want repeatable end-to-end proof and run `/create-verification-skill`. It generates and proves a project-local `verify-<app>` skill with a feature map, and offers to link that skill from the repository's `AGENTS.md` back to this kit. Future `/develop` sessions then launch and verify your real software automatically. Run `/maintain-verification-skill` as the project changes to fix drift and catch regressions.
 
 ## Start with these commands
 
@@ -71,7 +71,6 @@ See **[docs/quick-reference.md](docs/quick-reference.md)** for all 21 commands, 
 - **[docs/harness.md](docs/harness.md):** Skill discovery paths, Windows notes, and optional custom agent wrappers across coding assistants.
 - **[skills/develop/references/config-and-subagents.md](skills/develop/references/config-and-subagents.md):** Single runtime reference for config merging, effort tiers, supported model values, tool mappings, and fallbacks.
 - **[docs/validation.md](docs/validation.md):** Three-suite read-only validation checklist for repo integrity, links, config, and live subagents.
-- **[CHANGELOG.md](CHANGELOG.md):** Release history and upstream components intentionally omitted.
 
 ## License
 

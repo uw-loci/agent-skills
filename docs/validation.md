@@ -17,175 +17,25 @@ All checks below are **read-only** against the repository and target codebase. D
 - **8 context guides under `skills/context/references/`:**
   `ecosystems/fiji-ecosystem.md`, `ecosystems/fiji-ecosystem/scijava.md`, `ecosystems/fiji-ecosystem/imagej.md`, `ecosystems/fiji-ecosystem/fiji.md`, `ecosystems/qupath.md`, `ecosystems/tme-quant.md`, `languages/java.md`, `languages/python.md`
 - **Supporting files:**
-  `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, `skills/create-verification-skill/references/feature-map-example/` (3 files: `README.md`, `create-note.md`, `search.md`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `plugin.json`, `docs/installing.md`, `docs/editing-skills.md`, `docs/maintaining-handout.md`, `docs/harness.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `docs/validation.md`, `scripts/build-handouts.py`, `scripts/handout-template.html`, `.github/workflows/ci.yml`
+  `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, `skills/create-verification-skill/references/feature-map-example/` (3 files: `README.md`, `create-note.md`, `search.md`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/installing.md`, `docs/editing-skills.md`, `docs/maintaining-handout.md`, `docs/harness.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `docs/validation.md`, `scripts/build-handouts.py`, `scripts/handout-template.html`, `.github/workflows/ci.yml`
 
 ---
 
 ## Suite 1: Repository integrity checks
 
-Run these checks against the local `uw-loci/agent-skills` clone (`<REPO>`):
+Run the single cross-platform repository validator against the local `uw-loci/agent-skills` clone (`<REPO>`):
 
-1. **Skill count and frontmatter:** Confirm all 21 expected directories exist under `<REPO>/skills/`, no unexpected extra skill directories exist, and every `SKILL.md` starts with valid YAML frontmatter delimited by `---` lines whose `name:` matches its directory name and has a non-empty `description:`.
-2. **Router, context, and supporting files:** Confirm `skills/develop/worker.md`, `skills/develop/references/config-and-subagents.md`, `skills/audit-comments/references/comment-auditor.md`, all 7 playbooks, all 15 principle files, all 8 context guides under `skills/context/references/`, all 3 files under `skills/create-verification-skill/references/feature-map-example/`, `CLAUDE.md`, `docs/overview.md`, `docs/quick-reference.md`, `docs/assets/architecture-overview.svg`, `docs/handouts/agent-skills-handout.pdf`, `scripts/build-handouts.py`, `scripts/handout-template.html`, and `.github/workflows/ci.yml` exist and are non-empty.
-3. **No stale upstream or retired references:** Search `skills/`, `AGENTS.md`, `docs/harness.md`, `docs/overview.md`, and `docs/quick-reference.md` for leftover references that should no longer exist in operational instructions:
-   - `poteto-mode`, `poteto-agent`, `comment-sicko`, `pstack-models`, `cursor-team-kit`, `/deslop`, `no-comments`, `control-ui`, `control-cli`, `principle-` (outside `CHANGELOG.md`), `.cursor/plugins`, `claude-opus-5-5`, `claude-fable-5-2`.
-   - Zero hits expected across `skills/`, `AGENTS.md`, `docs/harness.md`, `docs/overview.md`, and `docs/quick-reference.md`.
-4. **Developer aides parity and PDF freshness check:** Run `python "<REPO>/scripts/build-handouts.py" --check` (or `uv run --no-project python "<REPO>/scripts/build-handouts.py" --check`) to verify `docs/quick-reference.md` lists the exact 21 skills under `skills/`, Page 1 commands before `## Other commands` match the slash commands in `docs/assets/architecture-overview.svg` with zero overlap on Page 2, `docs/assets/architecture-overview.svg` is valid XML, all relative doc links resolve, zero stale references exist, and `docs/handouts/agent-skills-handout.pdf` has 2 pages matching the current input fingerprint.
-
-### Quick verification commands (Suite 1)
-
-**Windows (PowerShell):**
-```powershell
-$repo = "<REPO>"
-$errors = 0
-
-$expectedSkills = @('architect','arena','audit-comments','blast-radius','context','correct','create-context-guide','create-verification-skill','develop','diagram','how','in-your-own-words','interrogate','maintain-verification-skill','reflect','sharpen','tdd','teach','technical-writing','unslop','why')
-$actualSkills = @(Get-ChildItem -Directory "$repo\skills" | Select-Object -ExpandProperty Name | Sort-Object)
-$skillDiff = Compare-Object $expectedSkills $actualSkills
-if ($skillDiff) { Write-Error "Skill directory mismatch: $($skillDiff | Out-String)"; $errors++ }
-
-foreach ($s in $expectedSkills) {
-    $f = "$repo\skills\$s\SKILL.md"
-    if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { Write-Error "Missing or empty $f"; $errors++; continue }
-    $lines = Get-Content $f
-    if ($lines.Count -lt 3 -or $lines[0].Trim() -ne '---') { Write-Error "Missing YAML frontmatter opening in $f"; $errors++; continue }
-    $closeIdx = -1
-    for ($i = 1; $i -lt $lines.Count; $i++) { if ($lines[$i].Trim() -eq '---') { $closeIdx = $i; break } }
-    if ($closeIdx -lt 2) { Write-Error "Missing or empty YAML frontmatter in $f"; $errors++; continue }
-    $fm = ($lines[1..($closeIdx - 1)]) -join "`n"
-    if ($fm -cnotmatch "(?m)^name:[ \t]*$s[ \t]*$") { Write-Error "Frontmatter name mismatch in $f"; $errors++ }
-    if ($fm -cnotmatch "(?m)^description:[ \t]*\S") { Write-Error "Missing or blank description in $f"; $errors++ }
-}
-
-$requiredFiles = @(
-    'AGENTS.md',
-    'CLAUDE.md',
-    '.github\workflows\ci.yml',
-    'docs\installing.md',
-    'docs\editing-skills.md',
-    'docs\maintaining-handout.md',
-    'docs\harness.md',
-    'docs\overview.md',
-    'docs\quick-reference.md',
-    'docs\assets\architecture-overview.svg',
-    'docs\handouts\agent-skills-handout.pdf',
-    'scripts\build-handouts.py',
-    'scripts\handout-template.html',
-    'skills\develop\worker.md',
-    'skills\develop\references\config-and-subagents.md',
-    'skills\audit-comments\references\comment-auditor.md',
-    'skills\create-verification-skill\references\feature-map-example\README.md',
-    'skills\create-verification-skill\references\feature-map-example\create-note.md',
-    'skills\create-verification-skill\references\feature-map-example\search.md'
-)
-foreach ($rel in $requiredFiles) {
-    $p = Join-Path $repo $rel
-    if (-not (Test-Path $p) -or (Get-Item $p).Length -eq 0) { Write-Error "Missing or empty $p"; $errors++ }
-}
-
-$playbooks = @(Get-ChildItem -File "$repo\skills\develop\playbooks\*.md" | Where-Object { $_.Length -gt 0 })
-$principles = @(Get-ChildItem -File "$repo\skills\develop\references\principles\*.md" | Where-Object { $_.Length -gt 0 })
-$contexts = @(Get-ChildItem -Recurse -File "$repo\skills\context\references\*.md" | Where-Object { $_.Length -gt 0 })
-if ($playbooks.Count -ne 7) { Write-Error "Expected 7 non-empty playbooks, got $($playbooks.Count)"; $errors++ }
-if ($principles.Count -ne 15) { Write-Error "Expected 15 non-empty principles, got $($principles.Count)"; $errors++ }
-if ($contexts.Count -ne 8) { Write-Error "Expected 8 non-empty context guides, got $($contexts.Count)"; $errors++ }
-
-$scanFiles = @(Get-ChildItem -Recurse -File -LiteralPath "$repo\skills","$repo\docs\installing.md","$repo\docs\editing-skills.md","$repo\docs\maintaining-handout.md","$repo\docs\harness.md","$repo\docs\overview.md","$repo\docs\quick-reference.md","$repo\AGENTS.md" -ErrorVariable gciErr | Select-Object -ExpandProperty FullName)
-if ($gciErr) { Write-Error "Failed to enumerate scan targets: $gciErr"; $errors++ }
-$stale = if ($scanFiles.Count -gt 0) { @(Select-String -Path $scanFiles -Pattern 'poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|/deslop|no-comments|control-ui|control-cli|principle-|\.cursor/plugins|claude-opus-5-5|claude-fable-5-2') } else { @() }
-if ($stale.Count -gt 0) { $stale | ForEach-Object { Write-Error "Stale ref: $_" }; $errors++ }
-
-"Skills: $($actualSkills.Count)/21 | Playbooks: $($playbooks.Count)/7 | Principles: $($principles.Count)/15 | Contexts: $($contexts.Count)/8 | Stale refs: $($stale.Count) | Errors: $errors"
-if ($errors -gt 0) { exit 1 }
-```
-
-**macOS / Linux (Bash):**
 ```bash
-REPO="<REPO>"
-ERRORS=0
-
-EXPECTED_SKILLS="architect arena audit-comments blast-radius context correct create-context-guide create-verification-skill develop diagram how in-your-own-words interrogate maintain-verification-skill reflect sharpen tdd teach technical-writing unslop why"
-ACTUAL_SKILLS="$(find "$REPO/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | LC_ALL=C sort | tr '\n' ' ' | sed 's/ $//')"
-if [ "$ACTUAL_SKILLS" != "$EXPECTED_SKILLS" ]; then
-    echo "FAIL: skill directory mismatch" >&2
-    ERRORS=$((ERRORS + 1))
-fi
-
-for s in $EXPECTED_SKILLS; do
-    f="$REPO/skills/$s/SKILL.md"
-    if [ ! -s "$f" ]; then
-        echo "FAIL: missing or empty $f" >&2
-        ERRORS=$((ERRORS + 1))
-        continue
-    fi
-    fm="$(awk '{sub(/\r$/, "")} NR==1 && $0=="---" {in_fm=1; next} in_fm && $0=="---" {closed=1; exit} in_fm {print} END {if (!closed) exit 1}' "$f")"
-    if [ $? -ne 0 ]; then
-        echo "FAIL: missing or unclosed YAML frontmatter in $f" >&2
-        ERRORS=$((ERRORS + 1))
-        continue
-    fi
-    if ! printf '%s\n' "$fm" | grep -qE "^name:[[:space:]]*${s}[[:space:]]*$"; then
-        echo "FAIL: frontmatter name mismatch in $f" >&2
-        ERRORS=$((ERRORS + 1))
-    fi
-    if ! printf '%s\n' "$fm" | grep -qE "^description:[[:space:]]*[^[:space:]]"; then
-        echo "FAIL: missing or blank description in $f" >&2
-        ERRORS=$((ERRORS + 1))
-    fi
-done
-
-for rel in \
-    AGENTS.md \
-    CLAUDE.md \
-    .github/workflows/ci.yml \
-    docs/installing.md \
-    docs/editing-skills.md \
-    docs/maintaining-handout.md \
-    docs/harness.md \
-    docs/overview.md \
-    docs/quick-reference.md \
-    docs/assets/architecture-overview.svg \
-    docs/handouts/agent-skills-handout.pdf \
-    scripts/build-handouts.py \
-    scripts/handout-template.html \
-    skills/develop/worker.md \
-    skills/develop/references/config-and-subagents.md \
-    skills/audit-comments/references/comment-auditor.md \
-    skills/create-verification-skill/references/feature-map-example/README.md \
-    skills/create-verification-skill/references/feature-map-example/create-note.md \
-    skills/create-verification-skill/references/feature-map-example/search.md; do
-    if [ ! -s "$REPO/$rel" ]; then
-        echo "FAIL: missing or empty $REPO/$rel" >&2
-        ERRORS=$((ERRORS + 1))
-    fi
-done
-
-PB_COUNT="$(find "$REPO/skills/develop/playbooks" -maxdepth 1 -type f -name '*.md' -size +0c | wc -l | tr -d ' ')"
-PR_COUNT="$(find "$REPO/skills/develop/references/principles" -maxdepth 1 -type f -name '*.md' -size +0c | wc -l | tr -d ' ')"
-CT_COUNT="$(find "$REPO/skills/context/references" -type f -name '*.md' -size +0c | wc -l | tr -d ' ')"
-[ "$PB_COUNT" = "7" ] || { echo "FAIL: playbooks $PB_COUNT/7" >&2; ERRORS=$((ERRORS + 1)); }
-[ "$PR_COUNT" = "15" ] || { echo "FAIL: principles $PR_COUNT/15" >&2; ERRORS=$((ERRORS + 1)); }
-[ "$CT_COUNT" = "8" ] || { echo "FAIL: contexts $CT_COUNT/8" >&2; ERRORS=$((ERRORS + 1)); }
-
-STALE_OUT="$(grep -rnE 'poteto-mode|poteto-agent|comment-sicko|pstack-models|cursor-team-kit|/deslop|no-comments|control-ui|control-cli|principle-|\.cursor/plugins|claude-opus-5-5|claude-fable-5-2' \
-    "$REPO/skills" "$REPO/AGENTS.md" "$REPO/docs/installing.md" "$REPO/docs/editing-skills.md" "$REPO/docs/maintaining-handout.md" "$REPO/docs/harness.md" "$REPO/docs/overview.md" "$REPO/docs/quick-reference.md" 2>&1)"
-GREP_RC=$?
-if [ "$GREP_RC" -eq 1 ]; then
-    STALE_STATUS="0"
-elif [ "$GREP_RC" -eq 0 ]; then
-    echo "FAIL: stale references found:" >&2
-    printf '%s\n' "$STALE_OUT" >&2
-    STALE_STATUS="FOUND"
-    ERRORS=$((ERRORS + 1))
-else
-    echo "FAIL: grep error ($GREP_RC): $STALE_OUT" >&2
-    STALE_STATUS="ERROR"
-    ERRORS=$((ERRORS + 1))
-fi
-
-echo "Skills: $(echo "$ACTUAL_SKILLS" | wc -w | tr -d ' ')/21 | Playbooks: $PB_COUNT/7 | Principles: $PR_COUNT/15 | Contexts: $CT_COUNT/8 | Stale refs: $STALE_STATUS | Errors: $ERRORS"
-[ "$ERRORS" -eq 0 ]
+uv run --no-project python "<REPO>/scripts/build-handouts.py" --check
 ```
+
+Use `python3 "<REPO>/scripts/build-handouts.py" --check` (or `python`) when Python is available directly on `PATH`. This is the same check run by CI (`.github/workflows/ci.yml`). It verifies:
+
+1. **Required supporting files:** All required root, `docs/`, `scripts/`, CI, and skill support files exist and are non-empty.
+2. **Skill frontmatter and command parity:** Every directory under `skills/` has a non-empty `SKILL.md` starting with valid YAML frontmatter delimited by `---` lines whose `name:` matches the directory name and has a non-empty `description:`, and `docs/quick-reference.md` lists the exact live skill set with zero duplicates.
+3. **Playbook, principle, and context-guide registration:** Every file under `skills/develop/playbooks/*.md`, `skills/develop/references/principles/*.md`, and `skills/context/references/**/*.md` is non-empty and matches its index in `skills/develop/SKILL.md` or `skills/context/SKILL.md`.
+4. **No stale upstream or retired references:** Zero hits across `skills/`, `AGENTS.md`, `CLAUDE.md`, `README.md`, and operational docs for retired names (`poteto-mode`, `poteto-agent`, `comment-sicko`, `pstack-models`, `cursor-team-kit`, `/deslop`, `no-comments`, `control-ui`, `control-cli`, `principle-`, `.cursor/plugins`, `claude-opus-5-5`, `claude-fable-5-2`).
+5. **Developer aides parity, links, and PDF freshness:** `docs/assets/architecture-overview.svg` is valid XML, its slash commands match the Page 1 sections before `## Other commands` in `docs/quick-reference.md`, all relative Markdown links across docs and skills resolve, and `docs/handouts/agent-skills-handout.pdf` has 2 pages matching the current source fingerprint.
 
 ---
 
@@ -204,7 +54,7 @@ Run these checks for every coding assistant configured in `develop-config.md`:
      - `install_method`: `skills-json`, `symlink`, `junction`, or `copy`.
      - `delegation_policy`: `adaptive`, `single-agent`, or `always-delegate`.
      - `parallel_subagents`: integer >= `1`. *(If missing and legacy `interrogate_reviewers` or `arena_candidates` is present, verify those are integers >= `1` / >= `2` and mark **WARN** with a note to migrate to `parallel_subagents`.)*
-     - `high_effort_model`, `medium_effort_model`, `low_effort_model`: each present and non-empty (`inherit` or a non-empty assistant-accepted model value; `high_effort_model` may also be a comma-separated list). *(If missing and legacy keys `code_delegate_model`, `review_model`, `research_model`, `interrogate_models`, `arena_models`, or `arena_judge_model` are present, or if `inherit-parent` or `auto` is used as a model value, mark **WARN** that legacy keys remain supported via fallback and suggest migrating to the current schema in `AGENTS.md`.)*
+     - `high_effort_model`, `medium_effort_model`, `low_effort_model`: each present and non-empty (`inherit` or a non-empty assistant-accepted model value; `high_effort_model` may also be a comma-separated list). *(If missing and legacy keys `code_delegate_model`, `review_model`, `research_model`, `interrogate_models`, `arena_models`, or `arena_judge_model` are present, or if `inherit-parent` or `auto` is used as a model value, mark **WARN** that legacy keys remain supported via fallback and suggest migrating to the current schema in [docs/installing.md](installing.md).)*
      - Optional `arena_cross_judge`: if present, must be `true` or `false`.
      - `default_contexts`: `auto`, `none`, or comma-separated slugs that exist in `skills/context/SKILL.md`.
 2. **All 21 skills present and resolvable at the installed destination:**
@@ -272,11 +122,11 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
      - Otherwise, spawn one lightweight read-only subagent omitting the model override (`inherit`), with first line `Read <installed>/develop/worker.md before anything else.`, asking it to return the exact text of the second bullet in `worker.md`.
      - *Pass criterion:* Subagent spawns cleanly, reads `worker.md`, and returns the accurate line.
 
-6. **Context auto-load routing matrix (read-only):** Run each row in a new chat with the repo as the workspace. Language guides match by file presence: `java` when a `pom.xml` exists anywhere in the repo, `python` when a `pyproject.toml` does.
+6. **Context auto-load routing matrix (read-only):** Run each row in a new chat with the repo as the workspace. Language guides match tracked files: `java` when a tracked `pom.xml` references `pom-scijava` (or when loaded as a companion of a matched ecosystem row), and `python` when a tracked `pyproject.toml` exists anywhere in the repo.
    - *Explicit check:* Run `/context` with no arguments. The report must list exactly the guides in the Expected column.
    - *Implicit check:* Ask an ordinary question, such as "what build system does this repo use?", then check the tool calls for reads under `skills/context/references/ecosystems/`. A miss here is weaker evidence than a miss on the explicit check, because it depends on the assistant choosing to invoke the skill.
-   - *Config variants (run in `uw-loci/pstack`):* With `default_contexts: none`, `/context` must load nothing, and `/context imagej` must still load that tier. With `default_contexts: fiji-ecosystem, java`, exactly those guides must load, and the legacy alias `fiji-imagej, java` must load the same two. Restore `default_contexts: auto` afterwards.
-   - *Pass criterion:* Every row matches its Expected column. The `uw-loci/pstack` control can match on topic triggers in docs, so a hit there is recorded rather than failed.
+   - *Config variants (run in `uw-loci/agent-skills`):* With `default_contexts: none`, `/context` must load nothing, and `/context imagej` must still load that tier. With `default_contexts: fiji-ecosystem, java`, exactly those guides must load, and the legacy alias `fiji-imagej, java` must load the same two. Restore `default_contexts: auto` afterwards.
+   - *Pass criterion:* Every row matches its Expected column. The `uw-loci/agent-skills` control can match on topic triggers in docs, so a hit there is recorded rather than failed.
 
    | Repo (local checkout) | Expected guides | What it tests |
    |---|---|---|
@@ -287,7 +137,8 @@ Run these behavioral smoke checks inside the installed coding assistant (open a 
    | `imglib/imglib2` | `fiji-ecosystem`, `java` | leaf with no tier |
    | `apposed/jaunch` | `fiji-ecosystem` | leaf with no `pom.xml` or `pyproject.toml` |
    | `uw-loci/tme-quant` | `tme-quant`, `python` | language by `pyproject.toml`, no `java` |
-   | `uw-loci/pstack` | none | negative control |
+   | `uw-loci/agent-skills` | none | negative control |
+   | Any non-SciJava Maven repo *(optional)* | none | `pom.xml` without `pom-scijava` does not trigger `java` |
 
 ---
 
@@ -297,10 +148,7 @@ Present results in a concise table before declaring installation or validation c
 
 | Suite | Check | Status | Evidence / Notes |
 |---|---|---|---|
-| 1. Repo | 21 skills and frontmatter | PASS / FAIL | Example: `21/21 skills valid` |
-| 1. Repo | Playbooks (7), Principles (15), Contexts (8), Support files | PASS / FAIL | Example: `7/7, 15/15, 8/8, support OK` |
-| 1. Repo | Zero stale upstream or retired references | PASS / FAIL | Example: `0 hits` |
-| 1. Repo | Developer aides parity and 2-page PDF | PASS / FAIL | `scripts/build-handouts.py --check` (`21/21`, valid SVG, 2 pages) |
+| 1. Repo | Repository integrity, registration, links, SVG, and PDF | PASS / FAIL | `scripts/build-handouts.py --check` (`skills=21/21`, `playbooks=7`, `principles=15`, `contexts=8`, `support=ok`, `svg=valid`, `links=ok`, `stale=0`, `pdf=2 pages`) |
 | 2. Install | `develop-config.md` valid and resolved | PASS / WARN / FAIL | path, `harness`, policy, `parallel_subagents`, effort-tier models, contexts |
 | 2. Install | 21 skill links intact and immutable | PASS / FAIL | destination path, link count, clean `git status` |
 | 2. Install | Claude Code rule link (if applicable) | PASS / WARN / SKIP | Example: Claude rules symlink verified |
@@ -316,4 +164,4 @@ Present results in a concise table before declaring installation or validation c
 - **Antigravity on Windows does not show skills in `/` menu:** Antigravity's Windows directory walker skips NTFS directory junctions under `~/.gemini/config/skills/`, and does not expand `~/` in `skills.json`. Remove any junctions under `~/.gemini/config/skills/` and register `"path": "C:/.../skills"` (explicit forward-slash absolute path) in `~/.gemini/config/skills.json` (or `<target>/.agents/skills.json`), with `install_method: skills-json` in `develop-config.md`.
 - **Windows `SymbolicLink` permission denied (non-Antigravity assistants):** Switch `install_method` to `junction` and link directories with `New-Item -ItemType Junction` (or `mklink /J`), which requires no elevation.
 - **Configured model rejected or deprecated by subagent tool:** Check which values your assistant's subagent tool accepts in [`skills/develop/references/config-and-subagents.md`](../skills/develop/references/config-and-subagents.md) (for example, Antigravity's `invoke_subagent` accepts only `inherit`, `pro`, `flash`, and `flash_lite`, not individual model names). Update the offending key in `develop-config.md` to a supported value or `inherit`, then re-run Suite 3 Check 5.
-- **Broken links or paths after moving the local clone:** Update `repo_path` in `develop-config.md` and update `skills.json` (if `install_method: skills-json`) or re-run Step 3 of [AGENTS.md](../AGENTS.md).
+- **Broken links or paths after moving the local clone:** Update `repo_path` in `develop-config.md` and update `skills.json` (if `install_method: skills-json`) or re-run "Register the skills" in [docs/installing.md](installing.md).

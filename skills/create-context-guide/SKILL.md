@@ -58,5 +58,5 @@ Read and apply [unslop](../unslop/SKILL.md) to strip filler and vague prose.
 
 1. Add or update the guide's row in [`../context/SKILL.md`](../context/SKILL.md) (including `(starter draft)` if unverified items remain), and update `../context/SKILL.md`'s frontmatter `description:` if a new major ecosystem or language was added.
 2. Verify every relative path and every checked repository URL is accurate.
-3. If the guide is part of the committed team baseline inside `<repo_path>`, update the context-guide list, hardcoded count checks in the Suite 1 PowerShell and Bash scripts in `<repo_path>/docs/validation.md`, and counts in `<repo_path>/README.md` and `<repo_path>/AGENTS.md`.
+3. If the guide is part of the committed team baseline inside `<repo_path>`, update the expected inventory in `<repo_path>/docs/validation.md`, update the count in `<repo_path>/README.md`, and run `uv run --no-project python <repo_path>/scripts/build-handouts.py --check`.
 4. Present the drafted guide, the registration diff, and any unverified open items for the domain owner to review before committing.
