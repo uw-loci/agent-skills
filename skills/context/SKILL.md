@@ -47,10 +47,10 @@ The former slug `fiji-imagej` is an alias for `fiji-ecosystem`. Accept it in `de
 
 | Slug | Guide | Triggers |
 |---|---|---|
-| `java` | [`references/languages/java.md`](references/languages/java.md) | Any repo with a `pom.xml` at any depth |
+| `java` | [`references/languages/java.md`](references/languages/java.md) | Any repo with a tracked `pom.xml` referencing `pom-scijava` (or loaded as a companion of a matched ecosystem guide) |
 | `python` | [`references/languages/python.md`](references/languages/python.md) | Any repo with a `pyproject.toml` at any depth |
 
-Language rows match by file presence anywhere in the repo tree. In a git checkout, match tracked files only (`git ls-files`), so ignored build output does not trigger a load.
+Language rows match tracked files anywhere in the repo tree (`git ls-files` in a git checkout, so ignored build output does not trigger a load). For `java`, inspect tracked `pom.xml` files for a `pom-scijava` reference unless a matched ecosystem row already lists `java` as a companion.
 
 ## Configuring default guides (`/context configure`)
 

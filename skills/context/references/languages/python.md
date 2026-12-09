@@ -4,7 +4,7 @@ Targeted guardrails for Python repositories across UW-LOCI (`tme-quant`, `pyimag
 
 ## Tooling and environment workflow
 
-- **`uv` is the target project manager** (`pyproject.toml` and `uv.lock`). Prefer `uv sync` and `uv run <cmd>` (for example, `uv run pytest`, `uv run ruff check .`) over manual `pip install` or ad-hoc virtualenv activation.
+- **`uv` is the target project manager** (`pyproject.toml` and `uv.lock`). Prefer `uv sync` and `uv run <cmd>` (for example, `uv run pytest`, `uv run ruff check .`) over manual `pip install` or ad-hoc virtualenv activation. When contributing to an external repository that already uses another tool (such as Poetry, Hatch, conda, or flake8), follow that repository's declared tooling instead of migrating it to `uv` or `ruff`.
 - **Lint and test defaults:** Use **Ruff** for linting and formatting and **pytest** for testing, honoring each repo's `pyproject.toml` configuration.
 - **Native and JVM dependencies caveat:** `uv` manages Python packages cleanly, but repos that bridge Java or native libraries (`pyimagej`, `scyjava`, `appose`, CurveLab/FFTW) may also require **OpenJDK, Maven, conda-forge**, or separately built native binaries. Check the repo's README and CI workflows before assuming `uv sync` alone provisions the full runtime.
 - **Layout:** Prefer `src/` package layout with explicit optional extras in `pyproject.toml` for heavy, GUI, or non-redistributable dependencies (for example, `uv sync --extra curvelops` in `tme-quant`).
