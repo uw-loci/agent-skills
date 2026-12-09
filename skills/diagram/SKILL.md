@@ -32,7 +32,7 @@ Before choosing a layout or drawing boxes, establish four things whether or not 
 
 - **One question per figure.** If a figure tries to explain two distinct concerns, such as a user overview and release packaging, split it into separate figures or an incremental sequence.
 - **One reading path.** Flow left to right or top to bottom. Align peer items along shared axes, match spacing across peer columns, and minimize crossing arrows.
-- **Match label density to zoom level.** Keep overview boxes to concise noun phrases, and label an arrow only when its direction or meaning is not obvious from the boxes it links. In a zoom-in diagram, trade bare nouns for short concrete phrases that show what each part does or why it matters, while leaving long explanations in surrounding prose.
+- **Keep labels sparse at every zoom level.** Use concise noun phrases on overviews, and label an arrow only when its direction or meaning is not obvious. Even in a zoom-in, leave self-explanatory names bare, cap secondary nodes at one short line, and keep internal implementation details and multi-sentence explanations in surrounding prose.
 - **At most three visual tiers.** Separate title, group or node label, and brief annotation by clear size or weight steps.
 - **Keep open whitespace.** Put breathing room around groups, between boxes, and around connectors rather than leaving dead empty strips inside over-wide cards. Fit container widths to their copy or tighten the canvas width instead of stretching tiles to fill the frame.
 - **Design for final viewing size.** Paper columns, slides, and printed handouts shrink text quickly. Size fonts and spacing for the final print or viewport width rather than zoomed-in editor scale.
@@ -56,6 +56,6 @@ Follow [Prove It Works](../develop/references/principles/prove-it-works.md). Wri
 ## Text hygiene and draft feedback
 
 - Read and apply [unslop](../unslop/SKILL.md) to titles, node labels, and captions so wording stays concrete and plain.
-- **Avoid cross-level repetition.** Do not repeat section or pillar titles verbatim in the main header, and avoid echoing the same anchor words across sibling cards or footers. Use the header for framing context and give each card a distinct role or payoff.
+- **State each fact once.** Do not echo group headings in the main title, and do not repeat the same qualifier, address, or anchor word across sibling nodes, annotations, and edges. Give each element a distinct role and cut redundant secondary connectors when the primary link already implies them.
 - **Ground claims in the real system.** Verify every capability, safeguard, and constraint against source files or artifacts. Prefer details distinctive to the system over generic framework traits or terms with competing meanings in the same domain.
 - This skill is a draft. If the user had to steer layout, density, or format choices repeatedly during the session, suggest running [reflect](../reflect/SKILL.md) after finishing the visual so durable lessons feed back into this skill.
