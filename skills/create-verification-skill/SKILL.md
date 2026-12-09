@@ -49,7 +49,12 @@ A generated skill that was never executed is a draft, not a deliverable. If you 
 
 ## 5. Link the skill from the repository's `AGENTS.md`
 
-After Step 4 passes, update the target repository's root `AGENTS.md` (or create a short `AGENTS.md` if none exists) with a concise verification note. Include:
+After Step 4 passes, link the new skill from the target repository's root `AGENTS.md` with a concise verification note.
+
+- If root `AGENTS.md` already exists and references `uw-loci/agent-skills`, add or update the verification note directly while keeping all existing sections intact.
+- Otherwise (no root `AGENTS.md` yet, or an existing `AGENTS.md` that does not reference `uw-loci/agent-skills`), ask the user before creating or editing `AGENTS.md` so external or non-adopting repositories are not modified unexpectedly.
+
+When approved or already adopted, include:
 
 - The path to `<skills>/verify-<app>/` and when agents should run it to prove changes end to end.
 - A link to `https://github.com/uw-loci/agent-skills`, stating that `/create-verification-skill` from that kit generated this skill.
