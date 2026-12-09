@@ -16,7 +16,7 @@ Before choosing a layout or drawing boxes, establish four things whether or not 
 
 - **Audience.** Identify who reads the figure first and what technical terms will intimidate or slow them down. Non-technical domain users need plain concepts and familiar names. Developers can inspect class names, protocols, and transports in a separate technical figure.
 - **Central visual message.** Name the one takeaway the reader should grasp immediately. Let that message anchor the layout through size, central placement, or gentle framing while supporting elements stay visually quiet.
-- **Scope boundary.** Decide what belongs in this figure and what belongs in surrounding prose or a follow-up diagram. Leave planned roadmap notes, edge cases, and implementation trivia off an overview even when they are accurate.
+- **Scope boundary.** Decide what belongs in this figure and what belongs in surrounding prose or a follow-up diagram. Leave planned roadmap notes, edge cases, and implementation trivia off an overview even when they are accurate. For a focused zoom-in, drop surrounding overview boxes and connectors instead of repeating the full context.
 - **Theme and setting.** Match the viewing medium, such as slide projection distance and deck palette, Markdown light and dark themes, or print column width and grayscale legibility.
 
 ## Pick the format first
@@ -32,9 +32,9 @@ Before choosing a layout or drawing boxes, establish four things whether or not 
 
 - **One question per figure.** If a figure tries to explain two distinct concerns, such as a user overview and release packaging, split it into separate figures or an incremental sequence.
 - **One reading path.** Flow left to right or top to bottom. Align peer items along shared axes, match spacing across peer columns, and minimize crossing arrows.
-- **Short labels, not paragraphs.** Put concise noun phrases in boxes, and label an arrow only when the connection's direction or meaning is not already obvious from the boxes it links. Move explanations into surrounding text or a short caption.
+- **Match label density to zoom level.** Keep overview boxes to concise noun phrases, and label an arrow only when its direction or meaning is not obvious from the boxes it links. In a zoom-in diagram, trade bare nouns for short concrete phrases that show what each part does or why it matters, while leaving long explanations in surrounding prose.
 - **At most three visual tiers.** Separate title, group or node label, and brief annotation by clear size or weight steps.
-- **Keep open whitespace.** Leave room around groups and between boxes so structure reads at a glance.
+- **Keep open whitespace.** Put breathing room around groups, between boxes, and around connectors rather than leaving dead empty strips inside over-wide cards. Fit container widths to their copy or tighten the canvas width instead of stretching tiles to fill the frame.
 - **Design for final viewing size.** Paper columns, slides, and printed handouts shrink text quickly. Size fonts and spacing for the final print or viewport width rather than zoomed-in editor scale.
 - **Subtract before finishing.** Follow [Minimize Reader Load](../develop/references/principles/minimize-reader-load.md). Test every border, wrapper container, subtitle, badge, arrow label, and legend item. If removing it leaves the central message intact, cut it. Favor alignment, whitespace, and subtle inset grouping over extra walls or explanatory prose, and terminate connectors cleanly without slicing awkwardly across unrelated borders.
 
@@ -56,4 +56,6 @@ Follow [Prove It Works](../develop/references/principles/prove-it-works.md). Wri
 ## Text hygiene and draft feedback
 
 - Read and apply [unslop](../unslop/SKILL.md) to titles, node labels, and captions so wording stays concrete and plain.
+- **Avoid cross-level repetition.** Do not repeat section or pillar titles verbatim in the main header, and avoid echoing the same anchor words across sibling cards or footers. Use the header for framing context and give each card a distinct role or payoff.
+- **Ground claims in the real system.** Verify every capability, safeguard, and constraint against source files or artifacts. Prefer details distinctive to the system over generic framework traits or terms with competing meanings in the same domain.
 - This skill is a draft. If the user had to steer layout, density, or format choices repeatedly during the session, suggest running [reflect](../reflect/SKILL.md) after finishing the visual so durable lessons feed back into this skill.
