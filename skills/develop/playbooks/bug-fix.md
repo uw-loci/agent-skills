@@ -13,7 +13,7 @@ Be scientific. Every shipped line must trace to runtime evidence. Speculative gu
      - If delegating (`always-delegate`, or `adaptive` on a multi-file or high-risk fix), spawn an implementation delegate subagent (using `medium_effort_model`) with the exact scope, confirmed root cause, any TDD requirement, and success criteria.
      - If executing directly (`single-agent`, or `adaptive` on a small focused fix), apply the smallest justified edit directly and perform an explicit fresh diff self-review afterward.
 4. **Verify on the same runtime path.** Re-run the original reproduction and any regression test, confirming both now pass (read [Prove It Works](../references/principles/prove-it-works.md)). Unit tests alone do not prove absence of an integration or runtime defect unless that is the failing path.
-5. **Sequence the commits.** Organize commits in proving order so any failing regression test lands before or alongside the fix cleanly (read [Sequence Verifiable Units](../references/principles/sequence-verifiable-units.md)).
+5. **Sequence the commits.** Keep each commit a single logical change that builds and passes tests. Commit the regression test alongside its fix so no red commit enters history, and follow the message and `Co-authored-by` rules in [Sequence Verifiable Units](../references/principles/sequence-verifiable-units.md).
 6. **Clean and ship.** Run [audit-comments](../../audit-comments/SKILL.md) on the diff, then run [Opening a PR](opening-a-pr.md) when a PR is requested.
 
 **Reply:** what was broken, confirmed root cause, minimal fix, principles applied, and verbatim before-and-after verification output.

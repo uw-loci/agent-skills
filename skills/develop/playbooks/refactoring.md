@@ -13,6 +13,6 @@ If cleanup exposes a real bug or missing feature, split it out and ship the stru
    - Spot-check renames across strings, config, and docs. Honor `delegation_policy` and subagent rules in [`../references/config-and-subagents.md`](../references/config-and-subagents.md) for mechanical multi-file edits (using `medium_effort_model`).
 5. **Prove behavior is unchanged.** Run the behavior pin and an end-to-end check on the real artifact (read [Prove It Works](../references/principles/prove-it-works.md)).
 6. **Confirm reader load dropped.** If the diff does not make the code simpler to trace or maintain, revert it.
-7. **Clean and sequence commits.** Run [audit-comments](../../audit-comments/SKILL.md), organize commits in proving order (pin, subtraction, reshape, cleanup per [Sequence Verifiable Units](../references/principles/sequence-verifiable-units.md)), and run [Opening a PR](opening-a-pr.md) when a PR is requested.
+7. **Clean and sequence commits.** Run [audit-comments](../../audit-comments/SKILL.md). Keep each commit a single change that builds and passes tests in proving order (behavior pin, subtraction, reshape, cleanup), with messages and `Co-authored-by` trailers per [Sequence Verifiable Units](../references/principles/sequence-verifiable-units.md). Run [Opening a PR](opening-a-pr.md) when a PR is requested.
 
 **Reply:** structure changed, behavior pin used, equivalence proof, reader-load delta, principles applied, and anything intentionally left untouched or reverted.
