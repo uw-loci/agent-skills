@@ -10,12 +10,16 @@ When fixing a bug or implementing a focused behavior with a clear, cheap local t
 
 If the user invokes `/tdd` without naming a bug or expected behavior, ask what behavior or failure they want to lock down with a test first.
 
+## Scope
+
+`/tdd` is for fast, deterministic unit tests. User interaction tests (driving live windows, dialogs, or end-to-end UI flows) belong in the project's `verify-*` skill (or [create-verification-skill](../create-verification-skill/SKILL.md)), not in stub-driven test harnesses. When a live `verify-*` check already reproduces a bug, use it as the failing-before signal and lock down extracted logic with unit tests.
+
 Do not force a test when it would be impractical. If the available test would require broad setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
 
 ## Workflow
 
 1. **Understand the behavior or bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not invent heavy infrastructure just to satisfy the workflow.
+2. **Choose the narrowest executable check.** Prefer the closest unit or component test already used for that codepath. If no practical test path is obvious, do not invent heavy infrastructure just to satisfy the workflow.
 3. **Write the failing test first.** Add the smallest focused test that would have caught the bug or proves the new requirement. Encode observable behavior, not internal implementation details (see [Test Behavior, Not Implementation](../develop/references/principles/test-behavior-not-implementation.md)). For scientific algorithms or numerical code, anchor expected outputs to an external reference or analytical solution, or pause for domain-expert sign-off (see [Verify Against Ground Truth](../develop/references/principles/verify-against-ground-truth.md)).
 4. **Run the new test before editing production code.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, fix the test or reproduction before touching implementation code.
 5. **Implement the smallest fix or change.** Satisfy the intended behavior while preserving nearby contracts.
@@ -23,7 +27,7 @@ Do not force a test when it would be impractical. If the available test would re
 
 ## If a failing test is impractical
 
-Use the closest executable check instead: a targeted script, reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
+Use the closest executable check instead: the project's `verify-*` skill, a targeted script, reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
 
 Prefer no new test over a bad test. A bad test mostly tests mocks, mirrors internal implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small change, or would be deleted immediately after proving the fix.
 
